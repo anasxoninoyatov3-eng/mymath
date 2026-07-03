@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/Button';
 import { Card, CardContent } from '@/Card';
-import { Loader2 } from 'lucide-react';
+import { Input } from '@/Input';
+import { Loader2, Mail, Lock, ArrowRight } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 import { useGoogleLogin } from '@react-oauth/google';
 import { motion } from 'framer-motion';
@@ -18,8 +19,12 @@ const GoogleIcon = () => (
 
 export const LoginPage = () => {
   const navigate = useNavigate();
-  const { isAuthenticated, syncGoogleUser } = useUserStore();
+  const { isAuthenticated, loginWithEmail, syncGoogleUser } = useUserStore();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -39,11 +44,27 @@ export const LoginPage = () => {
         navigate('/dashboard');
       } catch (err) {
         console.error("Auth Exception", err);
+        setError('Google bilan kirishda xatolik');
       } finally {
         setIsGoogleLoading(false);
       }
-    }
+    },
   });
+
+  const handleEmailLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    const result = loginWithEmail(email, password);
+    if (!result.success) {
+      setError(result.message);
+    } else {
+      navigate('/dashboard');
+    }
+
+    setIsLoading(false);
+  };
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
@@ -55,37 +76,79 @@ export const LoginPage = () => {
         <div className="text-center mb-10 space-y-4">
           <div className="h-16 w-16 rounded-2xl bg-indigo-600 mx-auto flex items-center justify-center text-white font-black text-3xl shadow-xl shadow-indigo-200 dark:shadow-none">M</div>
           <h1 className="text-4xl font-black text-slate-900 dark:text-white tracking-tight">MyMath AI</h1>
-          <p className="text-slate-500 dark:text-slate-400 font-medium text-lg leading-tight">Matematika olamiga xush kelibsiz.</p>
+          <p className="text-slate-500 dark:text-slate-400 font-medium text-lg leading-tight">Hisobingizga kiring</p>
         </div>
 
         <Card className="border border-slate-200 dark:border-slate-800 shadow-2xl rounded-3xl overflow-hidden bg-white dark:bg-slate-900">
-          <CardContent className="p-10 space-y-8">
+          <CardContent className="p-10 space-y-6">
             <div className="space-y-2 text-center">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">Kirish</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Davom etish uchun Google hisobingizdan foydalaning</p>
+            </div>
+
+            <form onSubmit={handleEmailLogin} className="space-y-4">
+              <Input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                icon={<Mail className="h-5 w-5 text-slate-400" />}
+                required
+                className="h-14"
+              />
+
+              <Input
+                type="password"
+                placeholder="Parol"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                icon={<Lock className="h-5 w-5 text-slate-400" />}
+                required
+                className="h-14"
+              />
+
+              {error && (
+                <div className="text-red-600 text-sm font-medium text-center">{error}</div>
+              )}
+
+              <Button
+                type="submit"
+                disabled={isLoading}
+                className="w-full h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-100 dark:shadow-none transition-all font-bold text-lg flex items-center justify-center gap-2"
+              >
+                {isLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : null}
+                {isLoading ? 'Kirilmoqda...' : 'Kirish'}
+              </Button>
+            </form>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white dark:bg-slate-900 text-slate-400 font-bold">yoki</span>
+              </div>
             </div>
 
             <Button
               type="button"
               onClick={() => onGoogleLogin()}
               disabled={isGoogleLoading}
-              className="w-full h-16 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-100 dark:shadow-none transition-all font-bold text-lg flex items-center justify-center gap-4 group"
+              className="w-full h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 shadow-lg transition-all font-bold text-lg flex items-center justify-center gap-4"
             >
-              {isGoogleLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <div className="bg-white p-1.5 rounded-lg"><GoogleIcon /></div>}
+              {isGoogleLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <GoogleIcon />}
               {isGoogleLoading ? 'Ulanmoqda...' : 'Google orqali kirish'}
             </Button>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <p className="text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
-                Google OAuth orqali xavfsiz autentifikatsiya
+            <div className="text-center pt-4">
+              <p className="text-slate-500 dark:text-slate-400 font-medium">
+                Hisobingiz yo'qmi?{' '}
+                <Link to="/register" className="text-indigo-600 font-bold hover:text-indigo-700 transition-colors">
+                  Ro'yxatdan o'ting <ArrowRight className="h-4 w-4 inline-block ml-1" />
+                </Link>
               </p>
             </div>
           </CardContent>
         </Card>
-
-        <p className="mt-8 text-center text-xs text-slate-400 font-medium px-4">
-          Davom etish orqali siz bizning <span className="text-indigo-600 font-bold cursor-pointer">Xizmat ko'rsatish shartlari</span> va <span className="text-indigo-600 font-bold cursor-pointer">Maxfiylik siyosati</span>imizga rozilik bildirasiz.
-        </p>
       </motion.div>
     </div>
   );

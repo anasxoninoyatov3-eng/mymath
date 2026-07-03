@@ -3,14 +3,14 @@ import { motion } from 'framer-motion';
 import { Card } from '@/Card';
 import { Button } from '@/Button';
 import { Input } from '@/Input';
-import { User, Mail, GraduationCap, Trophy, TrendingUp, Edit2, Save } from 'lucide-react';
+import { User, Mail, GraduationCap, Trophy, TrendingUp, Edit2, Save, CheckCircle2, XCircle } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 import { KnowledgeLevel } from '@/types';
 
 const LEVELS: KnowledgeLevel[] = ['1-sinf', '2-sinf', '3-sinf', '4-sinf', '5-sinf', '6-sinf', '7-sinf', '8-sinf', '9-sinf', '10-sinf', '11-sinf'];
 
 export const ProfilePage = () => {
-  const { user, updateProfile } = useUserStore();
+  const { user, updateProfile, sendVerificationCode } = useUserStore();
   const [isEditing, setIsEditing] = useState(false);
   const [editFirstName, setEditFirstName] = useState(user?.firstName || '');
   const [editLastName, setEditLastName] = useState(user?.lastName || '');
@@ -123,11 +123,35 @@ export const ProfilePage = () => {
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block">
                       Elektron pochta
                     </label>
-                    <div className="text-base font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2.5 overflow-hidden">
-                      <div className="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center shrink-0">
-                        <Mail className="h-4 w-4 text-indigo-500" />
+                    <div className="space-y-2">
+                      <div className="text-base font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2.5 overflow-hidden">
+                        <div className="h-8 w-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+                          <Mail className="h-4 w-4 text-indigo-600" />
+                        </div>
+                        <span className="truncate">{user.email}</span>
                       </div>
-                      <span className="truncate">{user.email}</span>
+                      <div className="flex items-center gap-2">
+                        {user.isEmailVerified ? (
+                          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
+                            <CheckCircle2 className="h-4 w-4" />
+                            Tasdiqlangan
+                          </div>
+                        ) : (
+                          <>
+                            <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 text-sm font-bold">
+                              <XCircle className="h-4 w-4" />
+                              Tasdiqlanmagan
+                            </div>
+                            <Button
+                              variant="ghost"
+                              className="h-7 px-2 text-xs text-indigo-600"
+                              onClick={() => sendVerificationCode(user.email)}
+                            >
+                              Kod yuborish
+                            </Button>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -150,8 +174,8 @@ export const ProfilePage = () => {
                       </div>
                     ) : (
                       <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center shrink-0">
-                          <GraduationCap className="h-4 w-4 text-emerald-500" />
+                        <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+                          <GraduationCap className="h-4 w-4 text-emerald-600" />
                         </div>
                         <div className="px-3 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm font-black tracking-wider">
                           {user.currentLevel}

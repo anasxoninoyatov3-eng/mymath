@@ -6,6 +6,7 @@ import { cn } from '@/utils';
 import { useUiStore } from '@/uiStore';
 import { useUserStore } from '@/userStore';
 import { motion, AnimatePresence } from 'framer-motion';
+import { googleLogout } from '@react-oauth/google';
 
 const navItems = [
   { icon: LayoutGrid, label: 'Bosh sahifa', href: '/dashboard' },
@@ -22,6 +23,7 @@ export const Sidebar = () => {
   const { user, logout } = useUserStore();
 
   const handleLogout = () => {
+    googleLogout();
     logout();
     setMobileMenuOpen(false);
     navigate('/');
