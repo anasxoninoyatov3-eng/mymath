@@ -4,6 +4,7 @@ import { Shield, Users, Activity, Search, Filter, Trash2 } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 import { Navigate } from 'react-router-dom';
 import { useState } from 'react';
+import { GROUPS } from '@/data/placement';
 
 export const AdminPanel = () => {
   const { user, allUsers } = useUserStore();
@@ -154,6 +155,7 @@ export const AdminPanel = () => {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
+                        <span className="font-medium text-slate-900">{u.group ? GROUPS[u.group].name : 'Aniqlanmagan'}</span>
                         <span className="text-xs font-bold text-indigo-600">{u.xp} XP</span>
                       </div>
                     </td>

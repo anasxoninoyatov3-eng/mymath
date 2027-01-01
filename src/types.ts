@@ -43,6 +43,8 @@ export interface TopicProgress {
   attempts: number;
 }
 
+export type StudentGroup = 'boshlangich' | 'orta' | 'yuqori';
+
 export interface UserProfile {
   id: string;
   firstName: string;
@@ -52,6 +54,8 @@ export interface UserProfile {
   xp: number;
   streak: number;
   currentLevel: KnowledgeLevel;
+  /** Set by the placement test. */
+  group?: StudentGroup;
   topicProgress: TopicProgress[];
   joinDate: string;
   isEmailVerified: boolean;

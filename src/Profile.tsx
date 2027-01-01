@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, GraduationCap, Trophy, Flame, Pencil, Save, CheckCircle2, XCircle } from 'lucide-react';
 import { useUserStore } from '@/userStore';
+import { GROUPS } from '@/data/placement';
 
 export const ProfilePage = () => {
   const { user, updateProfile, sendVerificationCode } = useUserStore();
@@ -37,6 +38,7 @@ export const ProfilePage = () => {
           ) : (
             <>
               <h1 className="text-2xl font-extrabold">{user.firstName} {user.lastName}</h1>
+              {user.group && <p className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">{GROUPS[user.group].name}</p>}
             </>
           )}
           <p className="flex items-center gap-2 break-all text-sm text-muted"><Mail size={16} className="shrink-0" /> {user.email}</p>

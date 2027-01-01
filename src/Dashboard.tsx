@@ -1,21 +1,29 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Check, ChevronRight, Star, Timer, BookOpen } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 import { PRACTICE_PROBLEMS } from '@/data/practiceProblems';
+import { GROUPS, PROBLEM_LEVEL } from '@/data/placement';
 import { Mascot } from '@/components/Mascot';
 
 export const DashboardPage = () => {
   const { user } = useUserStore();
   const solved = new Set(user?.topicProgress.filter((p) => p.mastered).map((p) => p.topic));
-  const done = PRACTICE_PROBLEMS.filter((p) => solved.has(p.id)).length;
-  const current = PRACTICE_PROBLEMS.findIndex((p) => !solved.has(p.id));
+  if (!user?.group) return <Navigate to="/level" replace />;
+  const group = GROUPS[user.group];
+  const rank = (id: string) => group.order.indexOf(PROBLEM_LEVEL[id]);
+  const road = [...PRACTICE_PROBLEMS].sort((a, b) => rank(a.id) - rank(b.id));
+  const done = road.filter((p) => solved.has(p.id)).length;
+  const current = road.findIndex((p) => !solved.has(p.id));
 
   return (
     <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_300px]">
       <section className="min-w-0">
         <div className="mb-8 rounded-3xl border-b-[6px] border-[#7f1d19] bg-brand px-6 py-5 text-white">
-          <p className="text-sm font-bold opacity-80">Milliy sertifikat yo‘li</p>
-          <h1 className="mt-1 text-2xl font-bold">Salom, {user?.firstName || 'do‘stim'}!</h1>
+          <div className="flex items-center justify-between gap-3 text-sm font-bold">
+            <span className="opacity-80">{group.name}</span>
+            <Link to="/level" className="underline opacity-80 hover:opacity-100">Testni qayta topshirish</Link>
+          </div>
+          <h1 className="mt-1 text-2xl font-bold">Salom, {user.firstName || 'do‘stim'}!</h1>
           <div className="mt-3 flex items-center gap-3">
             <div className="h-3 flex-1 overflow-hidden rounded-full bg-black/20">
               <div className="h-full rounded-full bg-gold" style={{ width: `${(done / PRACTICE_PROBLEMS.length) * 100}%` }} />
@@ -26,7 +34,7 @@ export const DashboardPage = () => {
 
         {/* the road: one round key per problem */}
         <ol className="flex flex-col items-center gap-6 pb-6">
-          {PRACTICE_PROBLEMS.map((p, i) => {
+          {road.map((p, i) => {
             const isDone = solved.has(p.id);
             const isCurrent = i === current;
             const colour = isDone ? 'bg-gold border-[#d48f00] text-fg' : isCurrent ? 'bg-brand border-[#7f1d19] text-white' : 'bg-white border-[#d6c5a2] text-muted';
@@ -51,7 +59,7 @@ export const DashboardPage = () => {
             <span className="absolute -bottom-2 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-line bg-white" />
           </p>
           <Mascot />
-          <p className="mt-2 flex items-center gap-1.5 text-lg font-extrabold text-spark"><Star size={20} fill="#ffc23d" /> {user?.xp ?? 0} XP</p>
+          <p className="mt-2 flex items-center gap-1.5 text-lg font-extrabold text-spark"><Star size={20} fill="#ffc23d" /> {user.xp ?? 0} XP</p>
         </div>
 
         {[
