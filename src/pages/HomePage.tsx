@@ -151,7 +151,7 @@ export function HomePage() {
           ))}
         </nav>
         <Link to={signedIn ? '/dashboard' : '/login'} className="flex h-10 items-center rounded-full px-4 text-sm font-bold hover:underline">
-          {signedIn ? 'Panel' : 'Kirish'}
+          {signedIn ? 'O‘rganish' : 'Kirish'}
         </Link>
       </header>
 

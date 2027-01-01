@@ -1,20 +1,16 @@
 import { useState } from 'react';
 import { Mail, GraduationCap, Trophy, Flame, Pencil, Save, CheckCircle2, XCircle } from 'lucide-react';
 import { useUserStore } from '@/userStore';
-import { KnowledgeLevel } from '@/types';
-
-const LEVELS = Array.from({ length: 11 }, (_, i) => `${i + 1}-sinf` as KnowledgeLevel);
 
 export const ProfilePage = () => {
   const { user, updateProfile, sendVerificationCode } = useUserStore();
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user?.firstName ?? '');
   const [lastName, setLastName] = useState(user?.lastName ?? '');
-  const [level, setLevel] = useState<KnowledgeLevel>(user?.currentLevel ?? '5-sinf');
   if (!user) return null;
 
   const toggle = () => {
-    if (editing) updateProfile({ firstName, lastName, currentLevel: level });
+    if (editing) updateProfile({ firstName, lastName });
     setEditing(!editing);
   };
 
@@ -34,17 +30,13 @@ export const ProfilePage = () => {
         )}
         <div className="min-w-0 flex-1 space-y-3">
           {editing ? (
-            <div className="grid gap-2 sm:grid-cols-3">
+            <div className="grid gap-2 sm:grid-cols-2">
               <input className="field" value={firstName} onChange={(e) => setFirstName(e.target.value)} aria-label="Ism" placeholder="Ism" />
               <input className="field" value={lastName} onChange={(e) => setLastName(e.target.value)} aria-label="Familiya" placeholder="Familiya" />
-              <select className="field" value={level} onChange={(e) => setLevel(e.target.value as KnowledgeLevel)} aria-label="Sinf">
-                {LEVELS.map((l) => <option key={l}>{l}</option>)}
-              </select>
             </div>
           ) : (
             <>
               <h1 className="text-2xl font-extrabold">{user.firstName} {user.lastName}</h1>
-              <p className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">{user.currentLevel}</p>
             </>
           )}
           <p className="flex items-center gap-2 break-all text-sm text-muted"><Mail size={16} className="shrink-0" /> {user.email}</p>

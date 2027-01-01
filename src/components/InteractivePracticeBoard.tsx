@@ -7,9 +7,11 @@ import { MathKeypad } from '@/components/MathKeypad';
 import { Tex } from '@/components/Tex';
 import { matches } from '@/lib/latex';
 import { useUserStore } from '@/userStore';
+import { useSearchParams } from 'react-router-dom';
 
 export function InteractivePracticeBoard() {
-  const [index, setIndex] = useState(0);
+  const [params] = useSearchParams();
+  const [index, setIndex] = useState(() => Math.max(0, PRACTICE_PROBLEMS.findIndex((p) => p.id === params.get('p'))));
   const [stepIndex, setStepIndex] = useState(0);
   const [input, setInput] = useState('');
   const [hintCount, setHintCount] = useState(0);
@@ -21,6 +23,12 @@ export function InteractivePracticeBoard() {
   const problem = PRACTICE_PROBLEMS[index];
   const step = problem.steps[stepIndex];
   const finished = stepIndex >= problem.steps.length;
+
+  // a solved problem lights up its star on the learning road
+  useEffect(() => {
+    const { user, updateTopicProgress } = useUserStore.getState();
+    if (finished && user) updateTopicProgress(problem.id, user.currentLevel, 100, true);
+  }, [finished, problem.id]);
 
   const open = (i: number) => {
     setIndex(i); setStepIndex(0); setInput(''); setHintCount(0); setWrong(null); setExtra([]); setStuck(false);

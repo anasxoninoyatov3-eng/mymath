@@ -154,7 +154,6 @@ export const AdminPanel = () => {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="font-medium text-slate-900">Level {u.currentLevel}</span>
                         <span className="text-xs font-bold text-indigo-600">{u.xp} XP</span>
                       </div>
                     </td>

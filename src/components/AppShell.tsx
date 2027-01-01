@@ -7,10 +7,10 @@ import { LogoMark } from '@/components/Logo';
 export function AppShell() {
   const { user, isAuthenticated, logout } = useUserStore();
   const links = [
+    ...(isAuthenticated ? [{ to: '/dashboard', label: 'O‘rganish', icon: LayoutGrid }] : []),
     { to: '/practice', label: 'Amaliyot', icon: PenTool },
     { to: '/exam', label: 'Imtihon', icon: Timer },
     ...(isAuthenticated ? [
-      { to: '/dashboard', label: 'Panel', icon: LayoutGrid },
       { to: '/courses', label: 'Nazariya', icon: BookOpen },
       { to: '/leaderboard', label: 'Reyting', icon: Trophy },
       { to: '/profile', label: 'Profil', icon: User },
