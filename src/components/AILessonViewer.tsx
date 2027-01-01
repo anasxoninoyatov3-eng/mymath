@@ -53,7 +53,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
     modern: {
       bg: 'bg-slate-50 dark:bg-slate-800',
       text: 'text-slate-900 dark:text-white',
-      card: 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800',
+      card: 'bg-panel dark:bg-slate-900 border-slate-200 dark:border-slate-800',
       accent: 'text-indigo-600'
     },
     paper: {
@@ -131,7 +131,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
             <button
               onClick={onFeedback}
               className={cn(
-                "p-2 rounded-full transition-all hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-900/20",
+                "p-2 rounded-full transition-all hover:bg-raised hover:text-rose-500 dark:hover:bg-rose-900/20",
                 theme === 'midnight' ? 'text-slate-400' : 'text-slate-400'
               )}
               title={t.dislike}
@@ -147,7 +147,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
                 onClick={() => setTheme(t)}
                 className={cn(
                   "p-1.5 rounded-md transition-all",
-                  theme === t ? "bg-white dark:bg-slate-900 shadow-sm text-indigo-600" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
+                  theme === t ? "bg-panel dark:bg-slate-900 shadow-sm text-indigo-600" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
                 )}
               >
                 {t === 'modern' && <Sun className="h-3.5 w-3.5" />}
@@ -172,7 +172,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
                 className={cn(
                   "w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-3 group",
                   activeSection === idx
-                    ? cn("shadow-sm", currentTheme.accent, theme === 'midnight' ? 'bg-white/5' : 'bg-white dark:bg-slate-900 border')
+                    ? cn("shadow-sm", currentTheme.accent, theme === 'midnight' ? 'bg-white/5' : 'bg-panel dark:bg-slate-900 border')
                     : "text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:bg-slate-800/50"
                 )}
               >
@@ -275,7 +275,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={() => onAction?.('deep_dive', lesson.sections[activeSection])}
-                  className="rounded-full bg-white/50 backdrop-blur-sm border-slate-200 dark:border-slate-800 hover:bg-white dark:bg-slate-900 flex items-center gap-2 font-bold text-xs"
+                  className="rounded-full bg-panel backdrop-blur-sm border-slate-200 dark:border-slate-800 hover:bg-white dark:bg-slate-900 flex items-center gap-2 font-bold text-xs"
                 >
                   <Layers className="h-3.5 w-3.5" /> {t.deepDive}
                 </Button>
@@ -283,7 +283,7 @@ export const AILessonViewer: React.FC<AILessonViewerProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={() => onAction?.('simplify', lesson.sections[activeSection])}
-                  className="rounded-full bg-white/50 backdrop-blur-sm border-slate-200 dark:border-slate-800 hover:bg-white dark:bg-slate-900 flex items-center gap-2 font-bold text-xs"
+                  className="rounded-full bg-panel backdrop-blur-sm border-slate-200 dark:border-slate-800 hover:bg-white dark:bg-slate-900 flex items-center gap-2 font-bold text-xs"
                 >
                   <Sparkles className="h-3.5 w-3.5" /> {t.simplify}
                 </Button>

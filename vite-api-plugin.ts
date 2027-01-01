@@ -103,6 +103,19 @@ export function apiPlugin(): Plugin {
           return;
         }
 
+        if (url === '/api/voice') {
+          try {
+            await runHandler(server, '/api/voice.ts', req, res);
+          } catch (err) {
+            console.error('voice error:', err);
+            if (!res.headersSent) {
+              res.statusCode = 500;
+              res.end();
+            }
+          }
+          return;
+        }
+
         next();
       });
     },

@@ -1,56 +1,42 @@
-import { Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { HomePage } from '@/Home';
-import { DashboardLayout } from '@/DashboardLayout';
-import { DashboardPage } from '@/Dashboard';
-import { AuthLayout } from '@/AuthLayout';
-import { LoginPage } from '@/Login';
-import { RegisterPage } from '@/Register';
-import { AITutorPage } from '@/AITutor';
-import { CoursesPage } from '@/Courses';
-import { LeaderboardPage } from '@/Leaderboard';
-import { AdminPanel } from '@/AdminPanel';
-import { ProfilePage } from '@/Profile';
-import { useUiStore } from '@/uiStore';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { AppShell } from '@/components/AppShell';
+import { RequireAuth } from '@/components/RequireAuth';
+import { HomePage } from '@/pages/HomePage';
+
+const PracticePage = lazy(() => import('@/pages/PracticePage').then((m) => ({ default: m.PracticePage })));
+const ExamPage = lazy(() => import('@/components/exam/ExamFullscreenEngine').then((m) => ({ default: m.ExamFullscreenEngine })));
+const LoginPage = lazy(() => import('@/Login').then((m) => ({ default: m.LoginPage })));
+const DashboardPage = lazy(() => import('@/Dashboard').then((m) => ({ default: m.DashboardPage })));
+const CoursesPage = lazy(() => import('@/Courses').then((m) => ({ default: m.CoursesPage })));
+const LeaderboardPage = lazy(() => import('@/Leaderboard').then((m) => ({ default: m.LeaderboardPage })));
+const ProfilePage = lazy(() => import('@/Profile').then((m) => ({ default: m.ProfilePage })));
+const AdminPanel = lazy(() => import('@/AdminPanel').then((m) => ({ default: m.AdminPanel })));
 
 export const App = () => {
-  const isDarkMode = useUiStore((state) => state.isDarkMode);
-
-  useEffect(() => {
-    // We only rely on manual toggling now or initial state
-  }, []);
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
+  useEffect(() => { document.documentElement.classList.add('dark'); }, []);
 
   return (
     <BrowserRouter>
-      <Suspense fallback={
-        <div className="h-screen w-screen flex items-center justify-center bg-[var(--background)]">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--primary)] border-t-transparent" />
-        </div>
-      }>
+      <Suspense fallback={<div className="grid h-screen place-items-center"><Loader2 className="animate-spin text-amber" /></div>}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          
-          <Route element={<AuthLayout />}>
+          <Route element={<AppShell />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/exam" element={<ExamPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/register" element={<LoginPage />} />
+            <Route path="/ai-tutor" element={<Navigate to="/practice" replace />} />
+            <Route element={<RequireAuth />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
+              <Route path="/admin" element={<AdminPanel />} />
+            </Route>
           </Route>
-
-          <Route element={<DashboardLayout />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/courses" element={<CoursesPage />} />
-            <Route path="/ai-tutor" element={<AITutorPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/leaderboard" element={<LeaderboardPage />} />
-            <Route path="/admin" element={<AdminPanel />} />
-          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

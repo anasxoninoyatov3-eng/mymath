@@ -61,7 +61,7 @@ export const ProfilePage = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Profile Card */}
-          <Card className="md:col-span-2 p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900">
+          <Card className="md:col-span-2 p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900">
             <div className="flex flex-col md:flex-row items-start gap-8">
               {/* Avatar */}
               <div className="flex-shrink-0">
@@ -72,7 +72,7 @@ export const ProfilePage = () => {
                     className="h-32 w-32 rounded-full object-cover shadow-lg border-4 border-white dark:border-slate-800"
                   />
                 ) : (
-                  <div className="h-32 w-32 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-5xl font-bold shadow-lg">
+                  <div className="h-32 w-32 rounded-full bg-raised flex items-center justify-center text-white text-5xl font-bold shadow-lg">
                     {user.firstName[0]}{user.lastName[0] || ''}
                   </div>
                 )}
@@ -150,10 +150,10 @@ export const ProfilePage = () => {
                       </div>
                     ) : (
                       <div className="flex items-center gap-3">
-                         <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center shrink-0">
+                         <div className="h-8 w-8 rounded-lg bg-raised dark:bg-emerald-900/20 flex items-center justify-center shrink-0">
                             <GraduationCap className="h-4 w-4 text-emerald-500" />
                          </div>
-                         <div className="px-3 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm font-black tracking-wider">
+                         <div className="px-3 py-1 bg-raised dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm font-black tracking-wider">
                             {user.currentLevel}
                          </div>
                       </div>
@@ -165,7 +165,7 @@ export const ProfilePage = () => {
           </Card>
 
           {/* Stats Card */}
-          <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900 space-y-8">
+          <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 space-y-8">
             <div className="space-y-2">
               <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Statistika</div>
             </div>
@@ -173,7 +173,7 @@ export const ProfilePage = () => {
             <div className="space-y-6">
               <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
+                  <div className="h-10 w-10 rounded-lg bg-raised border border-rule flex items-center justify-center text-amber-600">
                     <Trophy className="h-5 w-5" />
                   </div>
                   <div>
@@ -185,7 +185,7 @@ export const ProfilePage = () => {
 
               <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+                  <div className="h-10 w-10 rounded-lg bg-raised border border-rule flex items-center justify-center text-emerald-600">
                     <TrendingUp className="h-5 w-5" />
                   </div>
                   <div>
@@ -219,7 +219,7 @@ export const ProfilePage = () => {
 
         {/* Topic Progress */}
         {user.topicProgress.length > 0 && (
-          <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900">
+          <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Mavzular bo'yicha taraqqiyot</h2>
             <div className="space-y-4">
               {user.topicProgress.map((progress) => (
@@ -242,8 +242,8 @@ export const ProfilePage = () => {
                     )}
                     <div className={`px-3 py-1 rounded-full text-xs font-bold ${
                       progress.mastered 
-                        ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' 
-                        : 'bg-amber-50 text-amber-600 border border-amber-100'
+                        ? 'bg-raised text-emerald-600 border border-rule' 
+                        : 'bg-raised text-amber-600 border border-rule'
                     }`}>
                       {progress.mastered ? "O'zlashtirilgan" : "Jarayonda"}
                     </div>

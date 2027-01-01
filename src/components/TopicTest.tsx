@@ -75,9 +75,9 @@ export const TopicTest: React.FC<TopicTestProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         className="flex flex-col items-center justify-center min-h-[600px]"
       >
-        <Card className="p-12 max-w-2xl w-full text-center border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900">
+        <Card className="p-12 max-w-2xl w-full text-center border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900">
           <div className={`mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-8 ${
-            mastered ? 'bg-emerald-50 border border-emerald-100' : 'bg-amber-50 border border-amber-100'
+            mastered ? 'bg-raised border border-rule' : 'bg-raised border border-rule'
           }`}>
             {mastered ? (
               <CheckCircle className="h-12 w-12 text-emerald-600" />
@@ -87,7 +87,7 @@ export const TopicTest: React.FC<TopicTestProps> = ({
           </div>
           
           <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
-            {mastered ? '🎉 Mavzuni Egalladingiz!' : '📚 Ushbu Mavzuni O\'rganing'}
+            {mastered ? 'Mavzuni Egalladingiz!' : 'Ushbu Mavzuni O\'rganing'}
           </h2>
           
           <p className="text-lg text-slate-500 dark:text-slate-400 mb-4">
@@ -102,7 +102,7 @@ export const TopicTest: React.FC<TopicTestProps> = ({
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             {!mastered && (
-              <Button onClick={onSkip} className="flex-1 max-w-xs bg-gradient-to-r from-indigo-600 to-purple-600">
+              <Button onClick={onSkip} className="flex-1 max-w-xs bg-raised">
                 Darsni O\'rganish
               </Button>
             )}
@@ -134,7 +134,7 @@ export const TopicTest: React.FC<TopicTestProps> = ({
         {/* Progress bar */}
         <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-indigo-600 to-purple-600"
+            className="h-full bg-raised"
             initial={{ width: 0 }}
             animate={{ width: `${((currentQuestionIndex + (showExplanation ? 1 : 0)) / questions.length) * 100}%` }}
             transition={{ duration: 0.3 }}
@@ -142,7 +142,7 @@ export const TopicTest: React.FC<TopicTestProps> = ({
         </div>
       </div>
 
-      <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900">
+      <Card className="p-8 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900">
         <motion.div
           key={currentQuestionIndex}
           initial={{ opacity: 0, x: 20 }}
@@ -164,9 +164,9 @@ export const TopicTest: React.FC<TopicTestProps> = ({
                   className={`w-full p-4 text-left rounded-xl border-2 transition-all ${
                     showExplanation
                       ? index === currentQuestion.correctIndex
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20'
+                        ? 'border-emerald-500 bg-raised dark:bg-emerald-900/20'
                         : index === selectedAnswer
-                          ? 'border-rose-500 bg-rose-50 dark:bg-rose-900/20'
+                          ? 'border-rose-500 bg-raised dark:bg-rose-900/20'
                           : 'border-slate-200 dark:border-slate-700 opacity-50'
                       : selectedAnswer === index
                         ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
@@ -177,9 +177,9 @@ export const TopicTest: React.FC<TopicTestProps> = ({
                     <div className={`h-8 w-8 rounded-full flex items-center justify-center font-bold text-sm border-2 flex-shrink-0 ${
                       showExplanation
                         ? index === currentQuestion.correctIndex
-                          ? 'border-emerald-500 text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30'
+                          ? 'border-emerald-500 text-emerald-600 bg-raised dark:bg-emerald-900/30'
                           : index === selectedAnswer
-                            ? 'border-rose-500 text-rose-600 bg-rose-100 dark:bg-rose-900/30'
+                            ? 'border-rose-500 text-rose-600 bg-raised dark:bg-rose-900/30'
                             : 'border-slate-300 text-slate-400'
                         : selectedAnswer === index
                           ? 'border-indigo-500 text-indigo-600 bg-indigo-100 dark:bg-indigo-900/30'
@@ -232,14 +232,14 @@ export const TopicTest: React.FC<TopicTestProps> = ({
               <Button
                 onClick={handleCheckAnswer}
                 disabled={selectedAnswer === null}
-                className="min-w-[120px] bg-gradient-to-r from-indigo-600 to-purple-600"
+                className="min-w-[120px] bg-raised"
               >
                 Tekshirish
               </Button>
             ) : (
               <Button
                 onClick={handleNextQuestion}
-                className="min-w-[120px] flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600"
+                className="min-w-[120px] flex items-center gap-2 bg-raised"
               >
                 {currentQuestionIndex < questions.length - 1 ? 'Keyingi Savol' : 'Tugatish'}
                 <ChevronRight className="h-4 w-4" />

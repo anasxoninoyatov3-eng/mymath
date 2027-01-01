@@ -60,13 +60,13 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl max-w-2xl w-full border border-slate-100 dark:border-slate-700 font-sans"
+          className="bg-panel dark:bg-slate-800 p-8 rounded-3xl shadow-xl max-w-2xl w-full border border-slate-100 dark:border-slate-700 font-sans"
         >
           <div className="text-center mb-10">
             <div className={cn(
               "h-24 w-24 rounded-full mx-auto flex items-center justify-center mb-6",
-              passed ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" 
-                     : "bg-rose-100 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400"
+              passed ? "bg-raised text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" 
+                     : "bg-raised text-rose-600 dark:bg-rose-900/30 dark:text-rose-400"
             )}>
               {passed ? <CheckCircle2 className="h-12 w-12" /> : <XCircle className="h-12 w-12" />}
             </div>
@@ -87,7 +87,7 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
             {quiz.questions.map((q, i) => {
               const isCorrect = answers[i] === q.correctIndex;
               return (
-                <div key={i} className={cn("p-4 rounded-2xl border", isCorrect ? "bg-emerald-50 border-emerald-100 dark:bg-emerald-900/10 dark:border-emerald-800/30" : "bg-rose-50 border-rose-100 dark:bg-rose-900/10 dark:border-rose-800/30")}>
+                <div key={i} className={cn("p-4 rounded-2xl border", isCorrect ? "bg-raised border-rule dark:bg-emerald-900/10 dark:border-emerald-800/30" : "bg-raised border-rule dark:bg-rose-900/10 dark:border-rose-800/30")}>
                   <p className="font-bold text-slate-800 dark:text-slate-200 mb-2">{i + 1}. {q.question}</p>
                   <p className="text-sm font-medium mb-1">
                     <span className="text-slate-500">Sizning javobingiz: </span>
@@ -98,8 +98,8 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
                       To'g'ri javob: {q.options[q.correctIndex]}
                     </p>
                   )}
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 p-3 bg-white/50 dark:bg-black/20 rounded-xl leading-relaxed">
-                    💡 {q.explanation}
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 p-3 bg-panel dark:bg-black/20 rounded-xl leading-relaxed">
+                    {q.explanation}
                   </p>
                 </div>
               );
@@ -107,7 +107,7 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button onClick={onBackToLesson} variant="outline" className="rounded-xl h-14 px-8 font-bold text-slate-700">
+            <Button onClick={onBackToLesson} variant="outline" className="rounded-xl h-14 px-8 font-bold text-ivory">
               <ArrowLeft className="h-5 w-5 mr-2" />
               {t.backToLesson}
             </Button>
@@ -129,7 +129,7 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
   return (
     <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden font-sans">
       {/* Header */}
-      <div className="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 flex items-center justify-between shrink-0">
+      <div className="h-16 bg-panel dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-4">
           <button onClick={onBackToLesson} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors text-slate-500">
             <ArrowLeft className="h-5 w-5" />
@@ -170,7 +170,7 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
                         "w-full flex items-center gap-4 text-left p-4 rounded-xl border-2 transition-all font-medium text-base",
                         isSelected 
                           ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 shadow-sm" 
-                          : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-panel dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                       )}
                     >
                       <div className={cn(
@@ -191,7 +191,7 @@ export const AIPracticeQuiz: React.FC<AIPracticeQuizProps> = ({ quiz, language, 
       </div>
 
       {/* Footer */}
-      <div className="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 p-6 shrink-0 z-10 flex justify-center">
+      <div className="bg-panel dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 p-6 shrink-0 z-10 flex justify-center">
         <div className="w-full max-w-3xl flex justify-end">
           <Button
             size="lg"

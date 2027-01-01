@@ -67,7 +67,7 @@ export const LeaderboardPage = () => {
             onClick={() => setTimeframe('weekly')}
             className={cn(
               "px-6 py-3 rounded-xl text-xs font-bold transition-all font-semibold",
-              timeframe === 'weekly' ? "bg-white dark:bg-slate-900 text-indigo-600 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
+              timeframe === 'weekly' ? "bg-panel dark:bg-slate-900 text-indigo-600 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
             )}
           >
             Shu hafta
@@ -76,7 +76,7 @@ export const LeaderboardPage = () => {
             onClick={() => setTimeframe('all-time')}
             className={cn(
               "px-6 py-3 rounded-xl text-xs font-bold transition-all font-semibold",
-              timeframe === 'all-time' ? "bg-white dark:bg-slate-900 text-indigo-600 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
+              timeframe === 'all-time' ? "bg-panel dark:bg-slate-900 text-indigo-600 shadow-sm" : "text-slate-400 hover:text-slate-600 dark:text-slate-300"
             )}
           >
             Barcha vaqt
@@ -156,7 +156,7 @@ export const LeaderboardPage = () => {
       )}
 
       {/* Main List Section */}
-      <Card className="rounded-lg overflow-hidden bg-white dark:bg-slate-900 border border-slate-100 shadow-sm relative z-20">
+      <Card className="rounded-lg overflow-hidden bg-panel dark:bg-slate-900 border border-slate-100 shadow-sm relative z-20">
         
         {/* Search & Status Bar */}
         <div className="p-8 border-b border-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -227,7 +227,7 @@ export const LeaderboardPage = () => {
                 </div>
 
                 <div className="col-span-2 flex justify-center">
-                  <span className="px-4 py-1.5 bg-white dark:bg-slate-900 border border-slate-100 text-slate-900 dark:text-white rounded-full text-xs font-semibold shadow-sm">
+                  <span className="px-4 py-1.5 bg-panel dark:bg-slate-900 border border-slate-100 text-slate-900 dark:text-white rounded-full text-xs font-semibold shadow-sm">
                     {user.level}
                   </span>
                 </div>

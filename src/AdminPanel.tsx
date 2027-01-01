@@ -28,7 +28,7 @@ export const AdminPanel = () => {
         className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8"
       >
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-100 text-[10px] font-bold text-rose-600 uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-raised border border-rule text-[10px] font-bold text-rose-600 uppercase tracking-widest">
             <Shield className="h-3 w-3" />
             Admin Authority
           </div>
@@ -38,7 +38,7 @@ export const AdminPanel = () => {
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900 flex items-center gap-4">
+        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
           <div className="h-14 w-14 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
             <Users className="h-6 w-6" />
           </div>
@@ -48,8 +48,8 @@ export const AdminPanel = () => {
           </div>
         </Card>
 
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900 flex items-center gap-4">
-          <div className="h-14 w-14 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
+          <div className="h-14 w-14 rounded-xl bg-raised border border-rule flex items-center justify-center text-emerald-600">
             <Activity className="h-6 w-6" />
           </div>
           <div>
@@ -65,8 +65,8 @@ export const AdminPanel = () => {
           </div>
         </Card>
 
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900 flex items-center gap-4">
-          <div className="h-14 w-14 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
+        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
+          <div className="h-14 w-14 rounded-xl bg-raised border border-rule flex items-center justify-center text-amber-600">
             <Shield className="h-6 w-6" />
           </div>
           <div>
@@ -76,7 +76,7 @@ export const AdminPanel = () => {
         </Card>
       </div>
 
-      <Card className="border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-white dark:bg-slate-900 overflow-hidden">
+      <Card className="border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 overflow-hidden">
         <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Users Information</h2>
@@ -101,7 +101,7 @@ export const AdminPanel = () => {
                 }
               }}
               title="Clear All Legacy Data"
-              className="h-10 px-4 rounded-lg bg-rose-50 dark:bg-rose-900/20 flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-colors text-xs font-bold gap-2"
+              className="h-10 px-4 rounded-lg bg-raised dark:bg-rose-900/20 flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-raised transition-colors text-xs font-bold gap-2"
             >
               <Trash2 className="h-4 w-4" />
               Reset All

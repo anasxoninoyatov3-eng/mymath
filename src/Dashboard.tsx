@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Card';
 import { Button } from '@/Button';
-import { Play, Star, Flame, Trophy, TrendingUp, Zap, Rocket, ChevronRight, Calculator, Binary, Scale, Pi } from 'lucide-react';
+import { Play, Star, Flame, Trophy, TrendingUp, Zap, ChevronRight, Calculator, Binary, Scale, Pi } from 'lucide-react';
 import { cn } from '@/utils';
 import { useUserStore } from '@/userStore';
 
@@ -43,8 +43,8 @@ export const DashboardPage = () => {
         </motion.div>
         
         <motion.div variants={item} className="flex gap-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
-             <div className="h-10 w-10 rounded-lg bg-orange-50 flex items-center justify-center">
+          <div className="bg-panel dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
+             <div className="h-10 w-10 rounded-lg bg-raised flex items-center justify-center">
                 <Flame className="h-5 w-5 text-orange-500 fill-orange-500" />
              </div>
              <div>
@@ -52,7 +52,7 @@ export const DashboardPage = () => {
                 <div className="text-[11px] font-semibold text-slate-400 mt-1">Kunlik seriya</div>
              </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
+          <div className="bg-panel dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
              <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center">
                 <Star className="h-5 w-5 text-indigo-600 fill-indigo-600" />
              </div>
@@ -68,10 +68,10 @@ export const DashboardPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-8 auto-rows-[200px]">
         
         {/* Featured Course Card */}
-        <Card className="md:col-span-6 lg:col-span-8 row-span-2 relative overflow-hidden border-none shadow-2xl rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700">
+        <Card className="md:col-span-6 lg:col-span-8 row-span-2 relative overflow-hidden border-none shadow-2xl rounded-2xl bg-raised">
           <CardContent className="h-full p-10 flex flex-col justify-between text-white relative z-10">
             <div className="space-y-4">
-              <div className="inline-flex items-center rounded-lg bg-white dark:bg-slate-900/20 px-3 py-1 text-[11px] font-bold backdrop-blur-md border border-white/10">
+              <div className="inline-flex items-center rounded-lg bg-panel dark:bg-slate-900/20 px-3 py-1 text-[11px] font-bold backdrop-blur-md border border-white/10">
                 Joriy daraja: {user?.currentLevel || '7-sinf'}
               </div>
               <h2 className="text-4xl font-bold max-w-sm leading-tight">Geometriya va teorema</h2>
@@ -84,11 +84,11 @@ export const DashboardPage = () => {
                   <span className="text-[11px] font-bold uppercase tracking-wider opacity-60">Progress</span>
                   <span className="text-lg font-bold">{Math.floor(((user?.xp || 0) % 1000) / 10)}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-white dark:bg-slate-900/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-white dark:bg-slate-900 transition-all duration-500" style={{ width: `${Math.floor(((user?.xp || 0) % 1000) / 10)}%` }} />
+                <div className="h-1.5 w-full bg-rule rounded-full overflow-hidden">
+                    <div className="h-full bg-amber transition-all duration-500" style={{ width: `${Math.floor(((user?.xp || 0) % 1000) / 10)}%` }} />
                 </div>
               </div>
-              <Button asChild className="bg-white dark:bg-slate-900 text-indigo-600 hover:bg-white dark:bg-slate-900/90 h-12 px-8 rounded-lg text-base font-bold flex items-center gap-3">
+              <Button asChild className="bg-amber text-ink hover:bg-amber/90 h-12 px-8 rounded-lg text-base font-bold flex items-center gap-3">
                 <Link to="/courses">
                   <Play className="h-4 w-4 fill-indigo-600" /> Davom etish
                 </Link>
@@ -98,7 +98,7 @@ export const DashboardPage = () => {
         </Card>
 
         {/* Activity Bento */}
-        <Card className="md:col-span-3 lg:col-span-4 row-span-2 border-slate-200 dark:border-slate-800 shadow-sm p-8 flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900">
+        <Card className="md:col-span-3 lg:col-span-4 row-span-2 border-slate-200 dark:border-slate-800 shadow-sm p-8 flex flex-col justify-between rounded-2xl bg-panel dark:bg-slate-900">
            <CardHeader className="p-0">
               <CardTitle className="text-xl font-bold flex items-center gap-3">
                  <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center">
@@ -130,8 +130,8 @@ export const DashboardPage = () => {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-white dark:bg-slate-900">
-           <div className="h-12 w-12 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 group-hover:scale-105 transition-transform">
+        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900">
+           <div className="h-12 w-12 rounded-lg bg-raised flex items-center justify-center text-orange-600 group-hover:scale-105 transition-transform">
               <Zap className="h-6 w-6 fill-orange-600" />
            </div>
            <div>
@@ -140,7 +140,7 @@ export const DashboardPage = () => {
            </div>
         </Card>
 
-        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-white dark:bg-slate-900">
+        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900">
            <div className="h-12 w-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
               <Trophy className="h-6 w-6" />
            </div>
@@ -164,7 +164,7 @@ export const DashboardPage = () => {
               { title: 'Ehtimollar', desc: 'Tasodifiy hodisalar va ularni hisoblash usullari.', icon: Pi, type: 'Statistika' }
             ].map((node, i) => (
               <Link key={i} to="/courses" className="block">
-                <Card className="border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 group cursor-pointer hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-white dark:bg-slate-900 h-full">
+                <Card className="border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 group cursor-pointer hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900 h-full">
                   <div className="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center transition-all group-hover:bg-indigo-50">
                     <node.icon className="h-5 w-5 text-slate-400 group-hover:text-indigo-600 transition-colors" />
                   </div>

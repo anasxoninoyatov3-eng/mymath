@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BookOpen, Trophy, Star, ArrowRight, Zap, Shield, Crown,
+  BookOpen, Trophy, Star, ArrowRight, Zap, Shield,
   Clock, Target, Sparkles, ChevronRight, Play
 } from 'lucide-react';
 import { cn } from '@/utils';
@@ -26,10 +26,10 @@ const curriculum: CurriculumItem[] = [
     level: '1-4 sinf',
     name: 'Boshlang\'ich matematika',
     description: 'Sonlar, amallar va asosiy geometriya dunyosiga birinchi qadamlar.',
-    gradient: 'from-sky-400 via-blue-500 to-blue-600',
-    bgLight: 'bg-sky-50',
+    gradient: 'bg-raised border border-amber/60',
+    bgLight: 'bg-raised',
     textAccent: 'text-sky-600',
-    borderAccent: 'border-sky-200',
+    borderAccent: 'border-rule',
     icon: Star,
     duration: 'Har kuni',
     difficulty: 1,
@@ -45,10 +45,10 @@ const curriculum: CurriculumItem[] = [
     level: '5-6 sinf',
     name: 'O\'rta maktab asosi',
     description: 'Kasrlar, foizlar va algebraik ifodalar bilan tanishish.',
-    gradient: 'from-emerald-400 via-green-500 to-teal-600',
-    bgLight: 'bg-emerald-50',
+    gradient: 'bg-raised border border-amber/60',
+    bgLight: 'bg-raised',
     textAccent: 'text-emerald-600',
-    borderAccent: 'border-emerald-200',
+    borderAccent: 'border-rule',
     icon: Trophy,
     duration: 'Har kuni',
     difficulty: 2,
@@ -64,10 +64,10 @@ const curriculum: CurriculumItem[] = [
     level: '7-9 sinf',
     name: 'Algebra va Geometriya',
     description: 'Funksiyalar, teoremalar va fazoviy tasavvurni rivojlantirish.',
-    gradient: 'from-amber-400 via-orange-500 to-rose-500',
-    bgLight: 'bg-amber-50',
+    gradient: 'bg-raised border border-amber/60',
+    bgLight: 'bg-raised',
     textAccent: 'text-amber-600',
-    borderAccent: 'border-amber-200',
+    borderAccent: 'border-rule',
     icon: Zap,
     duration: 'Har kuni',
     difficulty: 3,
@@ -83,10 +83,10 @@ const curriculum: CurriculumItem[] = [
     level: '10-11 sinf',
     name: 'Oliy matematikaga tayyorgarlik',
     description: 'Hosilalar, integrallar va murakkab trigonometrik funksiyalar.',
-    gradient: 'from-rose-400 via-pink-500 to-fuchsia-600',
-    bgLight: 'bg-rose-50',
+    gradient: 'bg-raised border border-amber/60',
+    bgLight: 'bg-raised',
     textAccent: 'text-rose-600',
-    borderAccent: 'border-rose-200',
+    borderAccent: 'border-rule',
     icon: BookOpen,
     duration: 'Har kuni',
     difficulty: 4,
@@ -102,10 +102,10 @@ const curriculum: CurriculumItem[] = [
     level: 'DTM/Olimpiada',
     name: 'Professional daraja',
     description: 'Kirish imtihonlari va olimpiada masalalarini yechish strategiyalari.',
-    gradient: 'from-violet-500 via-purple-600 to-indigo-700',
-    bgLight: 'bg-violet-50',
+    gradient: 'bg-raised border border-amber/60',
+    bgLight: 'bg-raised',
     textAccent: 'text-violet-600',
-    borderAccent: 'border-violet-200',
+    borderAccent: 'border-rule',
     icon: Shield,
     duration: 'Har kuni',
     difficulty: 5,
@@ -153,10 +153,10 @@ export const CoursesPage = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-800/60">
       {/* ── Hero Header ─────────────────────────────────────────── */}
-      <div className="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-100">
+      <div className="relative overflow-hidden bg-panel dark:bg-slate-900 border-b border-slate-100">
         {/* Decorative blobs */}
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-violet-100/50 blur-2xl" />
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-100/60 hidden" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-violet-100/50 hidden" />
 
         <div className="relative mx-auto max-w-7xl px-6 py-14 md:px-10">
           <motion.div
@@ -171,7 +171,7 @@ export const CoursesPage = () => {
                 Dastur
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white leading-none tracking-tight">
-                Sizning <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">Kurslaringiz</span>
+                Sizning <span className="text-amber">Kurslaringiz</span>
               </h1>
               <p className="text-slate-500 dark:text-slate-400 text-base font-medium max-w-xl leading-relaxed">
                 Maktab darsligidan olimpiada darajasigacha. O'zingizga mos sinfni tanlang va AI bilan bilimingizni oshiring.
@@ -201,7 +201,7 @@ export const CoursesPage = () => {
       </div>
 
       {/* ── Level Pills ─────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+      <div className="sticky top-0 z-30 bg-panel backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="flex gap-2 overflow-x-auto py-3 scrollbar-none">
             {curriculum.map((item) => {
@@ -214,7 +214,7 @@ export const CoursesPage = () => {
                   className={cn(
                     'flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0',
                     isActive
-                      ? `bg-gradient-to-r ${item.gradient} text-white shadow-md`
+                      ? `${item.gradient} text-white shadow-md`
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-100'
                   )}
                 >
@@ -246,7 +246,7 @@ export const CoursesPage = () => {
               <div className="lg:col-span-4 space-y-6">
 
                 {/* Hero level badge */}
-                <div className={cn('relative overflow-hidden rounded-2xl p-8 text-white bg-gradient-to-br', active.gradient)}>
+                <div className={cn('relative overflow-hidden rounded-2xl p-8 text-white ', active.gradient)}>
                   {/* Decorative circle */}
                   <div className="pointer-events-none absolute -bottom-8 -right-8 h-40 w-40 rounded-full bg-white/10" />
                   <div className="pointer-events-none absolute -top-6 -left-6 h-24 w-24 rounded-full bg-white/10" />
@@ -274,14 +274,14 @@ export const CoursesPage = () => {
                       </div>
                       <div className="flex flex-col items-end gap-1">
                         <span className="text-white/60 text-[10px] font-semibold uppercase tracking-wider">Murakkablik</span>
-                        <DifficultyDots count={active.difficulty} accent="bg-white dark:bg-slate-900" />
+                        <DifficultyDots count={active.difficulty} accent="bg-panel dark:bg-slate-900" />
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Other levels mini-list */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 shadow-sm p-4 space-y-1">
+                <div className="bg-panel dark:bg-slate-900 rounded-2xl border border-slate-100 shadow-sm p-4 space-y-1">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 pb-2">Barcha darajalar</div>
                   {curriculum.map((item) => {
                     const Icon = item.icon;
@@ -297,12 +297,12 @@ export const CoursesPage = () => {
                       >
                         <div className={cn(
                           'h-9 w-9 rounded-lg flex items-center justify-center shrink-0',
-                          isActive ? `bg-gradient-to-br ${item.gradient}` : 'bg-slate-100'
+                          isActive ? `${item.gradient}` : 'bg-slate-100'
                         )}>
                           <Icon className={cn('h-4 w-4', isActive ? 'text-white' : 'text-slate-400')} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className={cn('font-bold text-sm', isActive ? item.textAccent : 'text-slate-700')}>
+                          <div className={cn('font-bold text-sm', isActive ? item.textAccent : 'text-ivory')}>
                             {item.level} — {item.name}
                           </div>
                           <div className="text-[11px] text-slate-400 font-medium">
@@ -318,11 +318,11 @@ export const CoursesPage = () => {
 
               {/* ── Right: Topics ── */}
               <div className="lg:col-span-8">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                <div className="bg-panel dark:bg-slate-900 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
                   {/* Header */}
                   <div className="px-8 py-6 border-b border-slate-50 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className={cn('h-9 w-9 rounded-lg flex items-center justify-center bg-gradient-to-br', active.gradient)}>
+                      <div className={cn('h-9 w-9 rounded-lg flex items-center justify-center ', active.gradient)}>
                         <BookOpen className="h-4 w-4 text-white" />
                       </div>
                       <div>
@@ -355,7 +355,7 @@ export const CoursesPage = () => {
                         {/* Number badge */}
                         <div className={cn(
                           'shrink-0 h-10 w-10 rounded-xl flex items-center justify-center text-xs font-black transition-all duration-300',
-                          `group-hover:bg-gradient-to-br group-hover:${active.gradient} group-hover:text-white`,
+                          `group-hover:group-hover:${active.gradient} group-hover:text-white`,
                           'bg-slate-100 text-slate-400'
                         )}>
                           {(index + 1).toString().padStart(2, '0')}
@@ -382,7 +382,7 @@ export const CoursesPage = () => {
                           className={cn(
                             'shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300',
                             'opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0',
-                            `bg-gradient-to-r ${active.gradient} text-white shadow-md`
+                            `${active.gradient} text-white shadow-md`
                           )}
                         >
                           <Play className="h-3.5 w-3.5 fill-white" />
@@ -407,7 +407,7 @@ export const CoursesPage = () => {
                     <button
                       onClick={() => handleStartLesson(active.level, active.topics[0])}
                       className={cn(
-                        'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105',
+                        'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105',
                         active.gradient
                       )}
                     >
