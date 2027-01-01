@@ -3,7 +3,8 @@ import { Minus, Plus, Crosshair, PenLine, Eraser, Move } from 'lucide-react';
 import { compile } from '@/lib/expr';
 import type { GraphSpec } from '@/data/practiceProblems';
 
-const COLORS = { amber: '#f59e0b', cyan: '#06b6d4', ivory: '#f4f5f7' };
+// the data names colours by role: main curve, highlight, extra
+const COLORS = { amber: '#2563eb', cyan: '#f97316', ivory: '#10b981' };
 type View = GraphSpec['view'];
 
 const niceStep = (span: number) => {
@@ -133,50 +134,50 @@ export function FunctionPlot({ graph, resetKey = '', height = 420 }: Props) {
     <div ref={box} className="relative select-none">
       <svg
         width={width} height={height}
-        className={`block touch-none bg-ink ${pencil ? 'cursor-crosshair' : 'cursor-grab'}`}
+        className={`block touch-none bg-surface ${pencil ? 'cursor-crosshair' : 'cursor-grab'}`}
         role="img" aria-label="Interaktiv koordinata tekisligi"
         onPointerDown={onDown} onPointerMove={onMove}
         onPointerUp={() => (drag.current = null)} onPointerCancel={() => (drag.current = null)}
         onPointerLeave={() => setCursor(null)}
         onWheel={(e) => zoom(e.deltaY > 0 ? 1.08 : 0.92)}
       >
-        <g stroke="#1b212b">
+        <g stroke="#eef2f7">
           {ticks(left, right).map((v) => <line key={v} x1={sx(v)} x2={sx(v)} y1={0} y2={height} />)}
           {ticks(bottom, top).map((v) => <line key={v} y1={sy(v)} y2={sy(v)} x1={0} x2={width} />)}
         </g>
-        <g stroke="#6b7484">
+        <g stroke="#94a3b8">
           <line x1={0} x2={width} y1={sy(0)} y2={sy(0)} />
           <line y1={0} y2={height} x1={sx(0)} x2={sx(0)} />
         </g>
-        <g fill="#8b94a4" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        <g fill="#64748b" fontSize="10" fontFamily="JetBrains Mono, monospace">
           {ticks(left, right).filter((v) => v !== 0).map((v) => <text key={v} x={sx(v) + 3} y={sy(0) + 12}>{v}</text>)}
           {ticks(bottom, top).filter((v) => v !== 0).map((v) => <text key={v} x={sx(0) + 5} y={sy(v) - 3}>{v}</text>)}
         </g>
 
-        {graph.shade && <path d={shadePath()} fill="#06b6d4" fillOpacity={0.22} stroke="#06b6d4" />}
+        {graph.shade && <path d={shadePath()} fill="#10b981" fillOpacity={0.18} stroke="#10b981" />}
         {curves.map((c) => <path key={c.expr} d={path(c.f)} fill="none" stroke={COLORS[c.color ?? 'amber']} strokeWidth={2} />)}
 
         {polygon && measures && (
           <g>
-            <polygon points={polygon.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="#f59e0b14" stroke="#f59e0b" strokeWidth={2} />
+            <polygon points={polygon.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="#2563eb12" stroke="#2563eb" strokeWidth={2} />
             {measures.sides.map((s, i) => (
-              <text key={i} x={sx(s.mx)} y={sy(s.my)} fill="#f4f5f7" fontSize="12" fontFamily="JetBrains Mono, monospace" textAnchor="middle" stroke="#090b0e" strokeWidth="4" paintOrder="stroke">
+              <text key={i} x={sx(s.mx)} y={sy(s.my)} fill="#0f172a" fontSize="12" fontFamily="JetBrains Mono, monospace" textAnchor="middle" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
                 {Number(s.len.toFixed(2))}
               </text>
             ))}
-            {polygon.map(([x, y], i) => <circle key={i} cx={sx(x)} cy={sy(y)} r={6} fill="#090b0e" stroke="#06b6d4" strokeWidth={2} />)}
+            {polygon.map(([x, y], i) => <circle key={i} cx={sx(x)} cy={sy(y)} r={6} fill="#ffffff" stroke="#f97316" strokeWidth={2} />)}
           </g>
         )}
 
         {graph.points?.map((p) => (
           <g key={`${p.x},${p.y}`}>
-            <circle cx={sx(p.x)} cy={sy(p.y)} r={4.5} fill="#06b6d4" />
-            <text x={sx(p.x) + 7} y={sy(p.y) - 7} fill="#06b6d4" fontSize="12" fontFamily="JetBrains Mono, monospace">{p.label}</text>
+            <circle cx={sx(p.x)} cy={sy(p.y)} r={4.5} fill="#f97316" />
+            <text x={sx(p.x) + 7} y={sy(p.y) - 7} fill="#f97316" fontSize="12" fontFamily="JetBrains Mono, monospace">{p.label}</text>
           </g>
         ))}
 
         {strokes.map((s, i) => (
-          <polyline key={i} points={s.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="none" stroke="#f4f5f7" strokeWidth={1.8} strokeLinecap="round" />
+          <polyline key={i} points={s.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="none" stroke="#0f172a" strokeWidth={1.8} strokeLinecap="round" />
         ))}
       </svg>
 
@@ -184,14 +185,14 @@ export function FunctionPlot({ graph, resetKey = '', height = 420 }: Props) {
         <button className="btn !p-2" onClick={() => zoom(0.8)} aria-label="Yaqinlashtirish"><Plus size={14} /></button>
         <button className="btn !p-2" onClick={() => zoom(1.25)} aria-label="Uzoqlashtirish"><Minus size={14} /></button>
         <button className="btn !p-2" onClick={reset} aria-label="Boshlang'ich holat"><Crosshair size={14} /></button>
-        <button className={`btn !p-2 ${pencil ? 'btn-amber' : ''}`} onClick={() => setPencil((v) => !v)} aria-label="Qalam rejimi" aria-pressed={pencil}>
+        <button className={`btn !p-2 ${pencil ? 'btn-primary' : ''}`} onClick={() => setPencil((v) => !v)} aria-label="Qalam rejimi" aria-pressed={pencil}>
           {pencil ? <PenLine size={14} /> : <Move size={14} />}
         </button>
         {strokes.length > 0 && <button className="btn !p-2" onClick={() => setStrokes([])} aria-label="Chizmani o'chirish"><Eraser size={14} /></button>}
       </div>
 
       <div className="pointer-events-none absolute bottom-2 left-2 flex flex-col gap-1 font-mono text-[11px] text-muted">
-        {measures && <span className="text-ivory">S = {Number(measures.area.toFixed(2))} &nbsp; P = {Number(measures.perimeter.toFixed(2))}</span>}
+        {measures && <span className="text-fg">S = {Number(measures.area.toFixed(2))} &nbsp; P = {Number(measures.perimeter.toFixed(2))}</span>}
         {curves.filter((c) => c.label).map((c) => <span key={c.expr} style={{ color: COLORS[c.color ?? 'amber'] }}>{c.label}</span>)}
         {cursor && <span>x {cursor[0].toFixed(2)} &nbsp; y {cursor[1].toFixed(2)}</span>}
       </div>

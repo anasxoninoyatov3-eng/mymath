@@ -22,7 +22,7 @@ export interface TutorContext {
 
 const TABS = [
   { id: 'steps', label: 'Qadam-baqadam', icon: ListOrdered },
-  { id: 'voice', label: 'Ovozli ustoz', icon: Mic },
+  { id: 'voice', label: 'Voice AI', icon: Mic },
   { id: 'visual', label: 'Vizual', icon: LineChart },
   { id: 'mistake', label: 'Xato analizator', icon: SearchCheck },
 ] as const;
@@ -30,11 +30,11 @@ const TABS = [
 export function TutorHub({ context }: { context: TutorContext }) {
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('steps');
   return (
-    <aside className="sheet flex min-h-[520px] flex-col xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)]">
-      <div className="grid grid-cols-4 border-b border-rule" role="tablist" aria-label="AI rejimlari">
+    <aside className="card flex min-h-[520px] flex-col xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)]">
+      <div className="m-3 mb-0 grid grid-cols-4 gap-1 rounded-2xl bg-tint p-1" role="tablist" aria-label="AI rejimlari">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={`flex flex-col items-center gap-1 border-b-2 px-1 py-3 text-[11px] font-semibold leading-tight ${tab === id ? 'border-amber text-amber' : 'border-transparent text-muted hover:text-ivory'}`}>
+            className={`flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-[11px] font-bold leading-tight transition ${tab === id ? 'bg-surface text-brand shadow-sm' : 'text-muted hover:text-fg'}`}>
             <Icon size={17} />{label}
           </button>
         ))}

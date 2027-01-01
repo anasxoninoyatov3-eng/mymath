@@ -7,7 +7,7 @@ import { useUserStore } from '@/userStore';
 export function AuthSheet({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-sm px-4 py-12">
-      <div className="sheet space-y-4 p-8">
+      <div className="card space-y-4 p-8">
         <div className="text-center">
           <p className="label">Hisob</p>
           <h1 className="mt-2 text-2xl font-extrabold">{title}</h1>
@@ -37,7 +37,7 @@ export function TelegramButton() {
   if (!bot) return null;
   return (
     <a className="btn w-full !py-3" href={`https://t.me/${bot}?start=login`} target="_blank" rel="noreferrer">
-      <Send size={17} className="text-cyan" /> Telegram orqali kirish
+      <Send size={17} className="text-brand" /> Telegram orqali kirish
     </a>
   );
 }

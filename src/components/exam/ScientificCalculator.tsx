@@ -29,17 +29,17 @@ export function ScientificCalculator({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="sheet fixed bottom-4 right-4 z-[60] w-72 p-3 shadow-2xl" role="dialog" aria-label="Ilmiy kalkulyator">
+    <div className="card fixed bottom-4 right-4 z-[60] w-72 p-3 shadow-2xl" role="dialog" aria-label="Ilmiy kalkulyator">
       <div className="mb-2 flex items-center justify-between">
         <span className="label">Kalkulyator</span>
-        <button className="label !text-cyan" onClick={() => setDegrees((d) => !d)}>{degrees ? 'DEG' : 'RAD'}</button>
+        <button className="label !text-brand" onClick={() => setDegrees((d) => !d)}>{degrees ? 'DEG' : 'RAD'}</button>
         <button onClick={onClose} aria-label="Yopish"><X size={16} /></button>
       </div>
       <input className="field text-right" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && solve()} aria-label="Ifoda" />
-      <div className="h-7 overflow-hidden py-1 text-right font-mono text-amber">{result}</div>
+      <div className="h-7 overflow-hidden py-1 text-right font-mono text-brand">{result}</div>
       <div className="grid grid-cols-5 gap-1">
         {KEYS.map((k) => (
-          <button key={k} className={`btn !px-0 !py-1.5 font-mono text-xs ${k === '=' ? 'btn-amber' : ''}`} onClick={() => press(k)}>{SHOWN[k] ?? k}</button>
+          <button key={k} className={`btn !px-0 !py-1.5 font-mono text-xs ${k === '=' ? 'btn-primary' : ''}`} onClick={() => press(k)}>{SHOWN[k] ?? k}</button>
         ))}
       </div>
     </div>

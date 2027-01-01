@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Phone, PhoneOff, Send, Loader2 } from 'lucide-react';
+import { Phone, PhoneOff, Send, Loader2, Mic } from 'lucide-react';
 import { Tex } from '@/components/Tex';
 import { askTutor } from '@/lib/tutorApi';
 import {
   speak, stopSpeaking, unlockAudio, loudness, speechRecognitionCtor, spokenNumber, transcribe, voiceCaps, VoiceCaps,
 } from '@/lib/voice';
-import { TutorFace, VoiceMode } from './TutorFace';
+import { VoiceOrb, VoiceMode } from './VoiceOrb';
 import type { TutorContext } from './TutorHub';
 
 const STATUS: Record<VoiceMode, string> = { idle: 'Tayyor', listening: 'Tinglayapman', thinking: "O'ylayapman", speaking: 'Gapiryapman' };
@@ -35,6 +35,9 @@ export function VoiceAITutor(context: TutorContext) {
   const cancelListening = useRef<() => void>(() => {});
   const silentRounds = useRef(0);
   const logEnd = useRef<HTMLDivElement>(null);
+  const holding = useRef(false);
+  const releaseTalk = useRef<() => void>(() => {});
+  const [held, setHeld] = useState(false);
 
   const add = (who: Line['who'], text: string) => {
     lines.current = [...lines.current, { who, text }].slice(-30);
@@ -175,25 +178,85 @@ export function VoiceAITutor(context: TutorContext) {
     recorder.start();
   };
 
-  const startCall = async () => {
+  /** Asks for the microphone once and wires it to the level meter. */
+  const openMic = async (): Promise<boolean> => {
     setError('');
     if (!caps.stt && !speechRecognitionCtor()) {
       setError("Bu brauzerda ovozni tanish yo'q. Chrome yoki Edge ishlating, yoki pastga yozing.");
-      return;
+      return false;
     }
     const audio = unlockAudio();
+    if (stream.current) return true;
     let media: MediaStream;
     try {
       media = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     } catch {
       setError('Mikrofonga ruxsat berilmadi.');
-      return;
+      return false;
     }
-    if (!alive.current) { media.getTracks().forEach((t) => t.stop()); return; }
+    if (!alive.current) { media.getTracks().forEach((t) => t.stop()); return false; }
     stream.current = media;
     mic.current = audio.createAnalyser();
     mic.current.fftSize = 512;
     audio.createMediaStreamSource(media).connect(mic.current);
+    return true;
+  };
+
+  /** Push to talk: records for exactly as long as the button is held. */
+  const pressTalk = async () => {
+    if (holding.current || mode === 'thinking') return;
+    holding.current = true;
+    setHeld(true);
+    cancelListening.current();
+    stopSpeaking();
+    if (!(await openMic()) || !holding.current) { setMode('idle'); return; }
+    setMode('listening');
+    const failed = () => { setError("Ovoz tanilmadi. Yana urinib ko'ring."); setMode('idle'); };
+
+    if (!capsRef.current.stt) {
+      const Recognition = speechRecognitionCtor();
+      const rec = new Recognition();
+      rec.lang = 'uz-UZ';
+      let got = false;
+      rec.onresult = (e: any) => { got = true; void respond(e.results[0][0].transcript); };
+      rec.onerror = failed;
+      rec.onend = () => { if (!got && alive.current) setMode('idle'); };
+      releaseTalk.current = () => rec.stop();
+      cancelListening.current = () => { rec.onresult = rec.onend = rec.onerror = null; rec.abort(); };
+      rec.start();
+      return;
+    }
+
+    const recorder = new MediaRecorder(stream.current!);
+    const chunks: Blob[] = [];
+    let cancelled = false;
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = async () => {
+      if (cancelled || !alive.current) return;
+      setMode('thinking');
+      try {
+        const text = await transcribe(new Blob(chunks, { type: recorder.mimeType }));
+        if (cancelled) return;
+        if (text.trim()) await respond(text); else if (call.current) listen(); else setMode('idle');
+      } catch {
+        failed();
+      }
+    };
+    const stop = () => { if (recorder.state === 'recording') recorder.stop(); };
+    releaseTalk.current = stop;
+    cancelListening.current = () => { cancelled = true; stop(); };
+    recorder.start();
+  };
+
+  const letGo = () => {
+    if (!holding.current) return;
+    holding.current = false;
+    setHeld(false);
+    releaseTalk.current();
+  };
+
+  const startCall = async () => {
+    if (!(await openMic())) return;
     call.current = true;
     silentRounds.current = 0;
     setInCall(true);
@@ -210,27 +273,40 @@ export function VoiceAITutor(context: TutorContext) {
 
   return (
     <div className="space-y-3">
-      <div className="border border-rule bg-ink p-3 text-center">
+      <div className="rounded-3xl bg-gradient-to-b from-brand-soft to-surface p-3 text-center">
         <button type="button" onClick={interrupt} className="block w-full" aria-label={mode === 'speaking' ? "Ustozni to'xtatib, gapirish" : 'Ustoz'}>
-          <TutorFace mode={mode} mic={mic} />
+          <VoiceOrb mode={mode} mic={mic} />
         </button>
-        <p className="label mt-2 flex items-center justify-center gap-2" aria-live="polite">
+        <p className="label flex items-center justify-center gap-2" aria-live="polite">
           {mode === 'thinking' && <Loader2 size={12} className="animate-spin" />}{STATUS[mode]}
         </p>
-        {mode === 'speaking' && inCall && <p className="mt-1 text-xs text-muted">Gapni bo'lish uchun yuzga bosing</p>}
+        {mode === 'speaking' && inCall && <p className="mt-1 text-xs text-muted">Gapni bo'lish uchun sharchaga bosing</p>}
       </div>
 
-      {inCall ? (
-        <button className="btn w-full !border-bad" onClick={hangUp}><PhoneOff size={15} /> Suhbatni tugatish</button>
-      ) : (
-        <button className="btn btn-amber w-full" onClick={startCall}><Phone size={15} /> Suhbatni boshlash</button>
-      )}
+      <div className="grid grid-cols-2 gap-2">
+        {inCall ? (
+          <button className="btn !border-bad/40 !text-bad" onClick={hangUp}><PhoneOff size={16} /> Tugatish</button>
+        ) : (
+          <button className="btn btn-primary" onClick={startCall}><Phone size={16} /> Erkin suhbat</button>
+        )}
+        <button
+          className={`btn touch-none select-none ${held ? '!border-mint !bg-mint-soft' : ''}`}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); void pressTalk(); }}
+          onPointerUp={letGo}
+          onPointerCancel={letGo}
+          onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); void pressTalk(); } }}
+          onKeyUp={letGo}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <Mic size={16} /> {held ? 'Gapiring' : 'Bosib turing'}
+        </button>
+      </div>
       {error && <p className="border-l-2 border-bad pl-3 text-sm" role="alert">{error}</p>}
 
       {log.length > 0 && (
         <div className="max-h-52 space-y-2 overflow-y-auto">
           {log.map((l, i) => (
-            <div key={i} className={l.who === 'me' ? 'ml-8 border-r-2 border-cyan pr-3 text-right text-sm text-muted' : 'border-l-2 border-amber bg-raised px-3 py-2 text-sm'}>
+            <div key={i} className={l.who === 'me' ? 'ml-8 rounded-2xl rounded-br-md bg-brand px-4 py-2 text-right text-sm text-white' : 'mr-6 rounded-2xl rounded-bl-md bg-tint px-4 py-2 text-sm'}>
               <Tex>{l.text}</Tex>
             </div>
           ))}

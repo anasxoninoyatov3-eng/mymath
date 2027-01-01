@@ -1,217 +1,62 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/Card';
-import { Button } from '@/Button';
-import { Play, Star, Flame, Trophy, TrendingUp, Zap, ChevronRight, Calculator, Binary, Scale, Pi } from 'lucide-react';
-import { cn } from '@/utils';
+import { Flame, Star, ArrowRight, Timer, PenTool, BookOpen, CheckCircle2 } from 'lucide-react';
 import { useUserStore } from '@/userStore';
+import { KnowledgeLevel } from '@/types';
+
+const GRADES = Array.from({ length: 11 }, (_, i) => `${i + 1}-sinf` as KnowledgeLevel);
+
+const ACTIONS = [
+  { to: '/practice', icon: PenTool, tone: 'bg-brand-soft text-brand', title: 'AI bilan mashq', text: "Masalani qadamma-qadam yeching." },
+  { to: '/exam', icon: Timer, tone: 'bg-spark-soft text-spark', title: 'Sinov imtihoni', text: "45 topshiriq, to'liq ekranda." },
+  { to: '/courses', icon: BookOpen, tone: 'bg-mint-soft text-good', title: 'Nazariya', text: 'Sinfingizga mos mavzular.' },
+];
 
 export const DashboardPage = () => {
-  const { user } = useUserStore();
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const item = {
-    hidden: { y: 20, opacity: 0 },
-    show: { y: 0, opacity: 1 }
-  };
+  const { user, updateProfile } = useUserStore();
+  const mastered = user?.topicProgress.filter((p) => p.mastered).length ?? 0;
+  const stats = [
+    { icon: Flame, tone: 'bg-spark-soft text-spark', value: user?.streak ?? 0, label: 'Kunlik seriya' },
+    { icon: Star, tone: 'bg-brand-soft text-brand', value: user?.xp ?? 0, label: 'Umumiy XP' },
+    { icon: CheckCircle2, tone: 'bg-mint-soft text-good', value: mastered, label: "O'zlashtirilgan mavzu" },
+  ];
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="p-4 md:p-10 space-y-12 max-w-7xl mx-auto"
-    >
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <motion.div variants={item} className="space-y-2">
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-            Xush kelibsiz, <span className="text-indigo-600">{user?.firstName || 'O\'quvchi'}</span>
-          </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-300 font-medium">
-            {user?.xp && user.xp > 0 ? "Siz ajoyib natija ko'rsatyapsiz! Shunday davom eting." : "Birinchi matematika darsini boshlashga tayyormisiz?"}
-          </p>
-        </motion.div>
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
+      <header>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Xush kelibsiz, <span className="text-brand">{user?.firstName || "O'quvchi"}</span></h1>
+        <p className="mt-2 text-muted">{user?.xp ? "Ajoyib ketyapsiz, shunday davom eting." : 'Birinchi masalani yechishga tayyormisiz?'}</p>
+      </header>
 
-        <motion.div variants={item} className="flex gap-4">
-          <div className="bg-panel dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
-            <div className="h-10 w-10 rounded-lg bg-raised flex items-center justify-center">
-              <Flame className="h-5 w-5 text-orange-500 fill-orange-500" />
-            </div>
-            <div>
-              <div className="text-lg font-bold text-slate-900 dark:text-white leading-none">{user?.streak || 0}</div>
-              <div className="text-[11px] font-semibold text-slate-400 mt-1">Kunlik seriya</div>
-            </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {stats.map(({ icon: Icon, tone, value, label }) => (
+          <div key={label} className="card flex items-center gap-4 p-5">
+            <span className={`chip ${tone}`}><Icon size={20} /></span>
+            <div><p className="text-2xl font-extrabold">{value}</p><p className="label">{label}</p></div>
           </div>
-          <div className="bg-panel dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-xl flex items-center gap-4 shadow-sm">
-            <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center">
-              <Star className="h-5 w-5 text-indigo-600 fill-indigo-600" />
-            </div>
-            <div>
-              <div className="text-lg font-bold text-slate-900 dark:text-white leading-none">{user?.xp?.toLocaleString() || 0}</div>
-              <div className="text-[11px] font-semibold text-slate-400 mt-1">Umumiy XP</div>
-            </div>
-          </div>
-        </motion.div>
+        ))}
       </div>
 
-      {/* Grade Selection (Sinf tanlash) */}
-      <motion.div variants={item} className="bg-panel dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-2xl shadow-sm space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Sinfni tanlang</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Siz uchun mos darslarni tayyorlashimiz uchun sinfingizni tanlang</p>
-          </div>
-          <div className="px-4 py-1.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-black tracking-wider uppercase">
-            Joriy: {user?.currentLevel || 'Tanlanmagan'}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-11 gap-3">
-          {['1-sinf', '2-sinf', '3-sinf', '4-sinf', '5-sinf', '6-sinf', '7-sinf', '8-sinf', '9-sinf', '10-sinf', '11-sinf'].map((lvl) => (
-            <button
-              key={lvl}
-              onClick={() => useUserStore.getState().updateProfile({ currentLevel: lvl as any })}
-              className={cn(
-                "h-12 rounded-xl text-xs font-black transition-all border-2",
-                user?.currentLevel === lvl
-                  ? "bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-200 dark:shadow-none"
-                  : "bg-slate-50 dark:bg-slate-800 border-transparent text-slate-500 hover:border-slate-200 dark:hover:border-slate-700"
-              )}
-            >
-              {lvl.split('-')[0]}
+      <div className="card p-6">
+        <h2 className="text-xl font-extrabold">Sinfingiz</h2>
+        <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
+          {GRADES.map((g) => (
+            <button key={g} aria-pressed={user?.currentLevel === g} onClick={() => updateProfile({ currentLevel: g })}
+              className={`btn !px-0 ${user?.currentLevel === g ? 'btn-primary' : ''}`} aria-label={g}>
+              {g.split('-')[0]}
             </button>
           ))}
         </div>
-      </motion.div>
-
-      {/* Bento Grid Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-8 auto-rows-[200px]">
-
-        {/* Featured Course Card */}
-        <Card className="md:col-span-6 lg:col-span-8 row-span-2 relative overflow-hidden border-none shadow-2xl rounded-2xl bg-raised">
-          <CardContent className="h-full p-10 flex flex-col justify-between text-white relative z-10">
-            <div className="space-y-4">
-              <div className="inline-flex items-center rounded-lg bg-panel dark:bg-slate-900/20 px-3 py-1 text-[11px] font-bold backdrop-blur-md border border-white/10">
-                Joriy daraja: {user?.currentLevel || '7-sinf'}
-              </div>
-              <h2 className="text-4xl font-bold max-w-sm leading-tight">Geometriya va teorema</h2>
-              <p className="text-white/80 font-medium max-w-xs text-base">Pifagor teoremasi va uning amaliy yechimlari bilan tanishing.</p>
-            </div>
-
-            <div className="flex flex-col md:flex-row items-end justify-between gap-8 pt-8 border-t border-white/10">
-              <div className="w-full md:max-w-xs space-y-2">
-                <div className="flex justify-between items-end">
-                  <span className="text-[11px] font-bold uppercase tracking-wider opacity-60">Progress</span>
-                  <span className="text-lg font-bold">{Math.floor(((user?.xp || 0) % 1000) / 10)}%</span>
-                </div>
-                <div className="h-1.5 w-full bg-rule rounded-full overflow-hidden">
-                  <div className="h-full bg-amber transition-all duration-500" style={{ width: `${Math.floor(((user?.xp || 0) % 1000) / 10)}%` }} />
-                </div>
-              </div>
-              <Button asChild className="bg-amber text-ink hover:bg-amber/90 h-12 px-8 rounded-lg text-base font-bold flex items-center gap-3">
-                <Link to="/courses">
-                  <Play className="h-4 w-4 fill-indigo-600" /> Davom etish
-                </Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Activity Bento */}
-        <Card className="md:col-span-3 lg:col-span-4 row-span-2 border-slate-200 dark:border-slate-800 shadow-sm p-8 flex flex-col justify-between rounded-2xl bg-panel dark:bg-slate-900">
-          <CardHeader className="p-0">
-            <CardTitle className="text-xl font-bold flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center">
-                <TrendingUp className="h-5 w-5 text-indigo-600" />
-              </div>
-              Faollik
-            </CardTitle>
-          </CardHeader>
-
-          <div className="flex-1 flex items-end gap-3 h-32 pt-8">
-            {[40, 70, 45, 90, 65, 80, 50].map((h, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-3 group/bar">
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: `${h}%` }}
-                  className={cn(
-                    "w-3 rounded-full transition-all duration-500",
-                    i === 3 ? "bg-indigo-600" : "bg-slate-100 group-hover/bar:bg-slate-200"
-                  )}
-                />
-                <span className="text-[8px] font-black text-slate-300 uppercase">{['d', 's', 'ch', 'p', 'j', 'sh', 'y'][i]}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-[11px] font-semibold text-slate-400">
-            <span>Haftalik o'rtacha</span>
-          </div>
-        </Card>
-
-        {/* Quick Actions */}
-        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900">
-          <div className="h-12 w-12 rounded-lg bg-raised flex items-center justify-center text-orange-600 group-hover:scale-105 transition-transform">
-            <Zap className="h-6 w-6 fill-orange-600" />
-          </div>
-          <div>
-            <div className="text-[11px] font-semibold text-slate-400 leading-none mb-1.5">Bugungi mavzu</div>
-            <div className="text-lg font-bold text-slate-900 dark:text-white">Kvadrat tenglamalar</div>
-          </div>
-        </Card>
-
-        <Card className="md:col-span-3 lg:col-span-4 row-span-1 border-slate-200 dark:border-slate-800 shadow-sm p-6 flex items-center gap-5 group hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900">
-          <div className="h-12 w-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-105 transition-transform">
-            <Trophy className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="text-[11px] font-semibold text-slate-400 leading-none mb-1.5">Unvon</div>
-            <div className="text-lg font-bold text-slate-900 dark:text-white">{user?.currentLevel || 'Boshlang\'ich'}</div>
-          </div>
-        </Card>
-
-        {/* Recommendations */}
-        <div className="md:col-span-6 lg:col-span-12 mt-8 space-y-8">
-          <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Siz uchun tavsiyalar</h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: 'Algebra asosi', desc: 'Sonli ifodalar va o\'zgaruvchilar ustida amallar.', icon: Calculator, type: 'Algebra' },
-              { title: 'Logika va Mantiq', desc: 'Murakkab mantiqiy misollarni yechish usullari.', icon: Binary, type: 'Mantiq' },
-              { title: 'Planimetriya', desc: 'Tekislikdagi shakllarning xossalari va yuzalari.', icon: Scale, type: 'Geometriya' },
-              { title: 'Ehtimollar', desc: 'Tasodifiy hodisalar va ularni hisoblash usullari.', icon: Pi, type: 'Statistika' }
-            ].map((node, i) => (
-              <Link key={i} to="/courses" className="block">
-                <Card className="border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 group cursor-pointer hover:bg-slate-50 dark:bg-slate-800 transition-all rounded-xl bg-panel dark:bg-slate-900 h-full">
-                  <div className="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center transition-all group-hover:bg-indigo-50">
-                    <node.icon className="h-5 w-5 text-slate-400 group-hover:text-indigo-600 transition-colors" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">{node.type}</div>
-                    <h4 className="font-bold text-lg text-slate-900 dark:text-white leading-tight">{node.title}</h4>
-                    <p className="text-sm text-slate-500 font-medium leading-relaxed">{node.desc}</p>
-                  </div>
-                  <div className="pt-4 flex items-center gap-2 text-indigo-600 font-bold text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                    Kursni ko'rish <ChevronRight className="h-3 w-3" />
-                  </div>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
       </div>
-    </motion.div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {ACTIONS.map(({ to, icon: Icon, tone, title, text }) => (
+          <Link key={to} to={to} className="card group p-6 transition hover:-translate-y-1 hover:shadow-float">
+            <span className={`chip ${tone}`}><Icon size={20} /></span>
+            <h3 className="mt-5 flex items-center gap-2 text-lg font-extrabold group-hover:text-brand">{title} <ArrowRight size={16} /></h3>
+            <p className="mt-1 text-sm text-muted">{text}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 };

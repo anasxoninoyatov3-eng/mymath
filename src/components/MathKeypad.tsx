@@ -47,14 +47,14 @@ export function MathKeypad({ value, onChange, label, compact = false }: Props) {
     <div className="min-w-0 flex-1">
       <div className="flex gap-2">
         <input ref={input} className="field" value={value} onChange={(e) => onChange(e.target.value)} placeholder="Javob" aria-label={label} autoComplete="off" spellCheck={false} />
-        <button type="button" className={`btn !px-2.5 ${open ? '!border-cyan' : ''}`} onClick={() => setOpen((v) => !v)} aria-label="Matematik klaviatura" aria-expanded={open}><Keyboard size={16} /></button>
+        <button type="button" className={`btn !px-2.5 ${open ? '!border-brand' : ''}`} onClick={() => setOpen((v) => !v)} aria-label="Matematik klaviatura" aria-expanded={open}><Keyboard size={16} /></button>
       </div>
-      {/[\\^_]/.test(value) && <div className="mt-1 text-cyan" aria-live="polite"><Formula tex={value} /></div>}
+      {/[\\^_]/.test(value) && <div className="mt-1 text-brand" aria-live="polite"><Formula tex={value} /></div>}
       {open && (
-        <div className="mt-2 border border-rule bg-ink p-2">
+        <div className="mt-2 rounded-2xl border border-line bg-canvas p-3">
           <div className="mb-2 flex gap-3">
             {KEYS.map((k, i) => (
-              <button type="button" key={k.group} onClick={() => setGroup(i)} className={`label ${i === group ? '!text-amber' : ''}`}>{k.group}</button>
+              <button type="button" key={k.group} onClick={() => setGroup(i)} className={`label ${i === group ? '!text-brand' : ''}`}>{k.group}</button>
             ))}
           </div>
           <div className="flex flex-wrap gap-1">

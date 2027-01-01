@@ -28,33 +28,33 @@ export const AdminPanel = () => {
         className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8"
       >
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-raised border border-rule text-[10px] font-bold text-rose-600 uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tint border border-line text-[10px] font-bold text-rose-600 uppercase tracking-widest">
             <Shield className="h-3 w-3" />
             Admin Authority
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Platform Administration</h1>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">Manage users, monitor activity, and configure system settings.</p>
+          <h1 className="text-3xl font-bold text-slate-900">Platform Administration</h1>
+          <p className="text-slate-500 font-medium">Manage users, monitor activity, and configure system settings.</p>
         </div>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
+        <Card className="p-6 border-slate-200 shadow-sm rounded-2xl bg-surface flex items-center gap-4">
           <div className="h-14 w-14 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
             <Users className="h-6 w-6" />
           </div>
           <div>
             <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Users</p>
-            <h3 className="text-3xl font-black text-slate-900 dark:text-white">{allUsers.length}</h3>
+            <h3 className="text-3xl font-black text-slate-900">{allUsers.length}</h3>
           </div>
         </Card>
 
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
-          <div className="h-14 w-14 rounded-xl bg-raised border border-rule flex items-center justify-center text-emerald-600">
+        <Card className="p-6 border-slate-200 shadow-sm rounded-2xl bg-surface flex items-center gap-4">
+          <div className="h-14 w-14 rounded-xl bg-tint border border-line flex items-center justify-center text-emerald-600">
             <Activity className="h-6 w-6" />
           </div>
           <div>
             <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Active (Today)</p>
-            <h3 className="text-3xl font-black text-slate-900 dark:text-white">
+            <h3 className="text-3xl font-black text-slate-900">
               {allUsers.filter(u => {
                 const lastStudied = u.topicProgress.find(p => p.lastStudied);
                 if (!lastStudied?.lastStudied) return false;
@@ -65,22 +65,22 @@ export const AdminPanel = () => {
           </div>
         </Card>
 
-        <Card className="p-6 border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 flex items-center gap-4">
-          <div className="h-14 w-14 rounded-xl bg-raised border border-rule flex items-center justify-center text-amber-600">
+        <Card className="p-6 border-slate-200 shadow-sm rounded-2xl bg-surface flex items-center gap-4">
+          <div className="h-14 w-14 rounded-xl bg-tint border border-line flex items-center justify-center text-amber-600">
             <Shield className="h-6 w-6" />
           </div>
           <div>
             <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Admins</p>
-            <h3 className="text-3xl font-black text-slate-900 dark:text-white">1</h3>
+            <h3 className="text-3xl font-black text-slate-900">1</h3>
           </div>
         </Card>
       </div>
 
-      <Card className="border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl bg-panel dark:bg-slate-900 overflow-hidden">
+      <Card className="border-slate-200 shadow-sm rounded-2xl bg-surface overflow-hidden">
         <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Users Information</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">All registered users across the platform.</p>
+            <h2 className="text-lg font-bold text-slate-900">Users Information</h2>
+            <p className="text-sm text-slate-500 font-medium">All registered users across the platform.</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export const AdminPanel = () => {
                 placeholder="Search users..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-10 pl-10 pr-4 rounded-lg bg-slate-50 dark:bg-slate-800 border-none text-sm focus:ring-2 focus:ring-indigo-600 font-medium transition-all"
+                className="w-full h-10 pl-10 pr-4 rounded-lg bg-slate-50 border-none text-sm focus:ring-2 focus:ring-indigo-600 font-medium transition-all"
               />
             </div>
             <button
@@ -101,12 +101,12 @@ export const AdminPanel = () => {
                 }
               }}
               title="Clear All Legacy Data"
-              className="h-10 px-4 rounded-lg bg-raised dark:bg-rose-900/20 flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-raised transition-colors text-xs font-bold gap-2"
+              className="h-10 px-4 rounded-lg bg-tint flex items-center justify-center text-rose-600 hover:bg-tint transition-colors text-xs font-bold gap-2"
             >
               <Trash2 className="h-4 w-4" />
               Reset All
             </button>
-            <button className="h-10 w-10 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-colors">
+            <button className="h-10 w-10 rounded-lg bg-slate-50 flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors">
               <Filter className="h-4 w-4" />
             </button>
           </div>
@@ -114,7 +114,7 @@ export const AdminPanel = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full whitespace-nowrap">
-            <thead className="bg-slate-50 dark:bg-slate-800">
+            <thead className="bg-slate-50">
               <tr className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider">
                 <th className="px-6 py-4 rounded-tl-2xl">User</th>
                 <th className="px-6 py-4">Level & XP</th>
@@ -132,7 +132,7 @@ export const AdminPanel = () => {
                 </tr>
               ) : (
                 filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
+                  <tr key={u.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-4">
                         <div className="h-10 w-10 rounded-full overflow-hidden bg-indigo-100 shrink-0 flex items-center justify-center">
@@ -145,28 +145,28 @@ export const AdminPanel = () => {
                           )}
                         </div>
                         <div>
-                          <div className="font-bold text-slate-900 dark:text-white">
+                          <div className="font-bold text-slate-900">
                             {u.firstName} {u.lastName}
                           </div>
-                          <div className="text-sm text-slate-500 dark:text-slate-400">{u.email}</div>
+                          <div className="text-sm text-slate-500">{u.email}</div>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="font-medium text-slate-900 dark:text-white">Level {u.currentLevel}</span>
+                        <span className="font-medium text-slate-900">Level {u.currentLevel}</span>
                         <span className="text-xs font-bold text-indigo-600">{u.xp} XP</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="font-medium text-slate-900 dark:text-white">
+                        <span className="font-medium text-slate-900">
                           {u.topicProgress.filter(p => p.mastered).length} / {u.topicProgress.length}
                         </span>
                         <span className="text-xs text-slate-400">Topics mastered</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <td className="px-6 py-4 text-sm font-medium text-slate-600">
                       {new Date(u.joinDate).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">

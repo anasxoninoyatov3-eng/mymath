@@ -32,7 +32,7 @@ function Mistake({ no, missed }: { no: number; missed: string[] }) {
   };
 
   return (
-    <article className="sheet space-y-3 p-4">
+    <article className="card space-y-3 p-5">
       <p className="label">{no}-topshiriq · {q.topic}</p>
       <p><Tex>{q.text}</Tex></p>
 
@@ -50,7 +50,7 @@ function Mistake({ no, missed }: { no: number; missed: string[] }) {
       ) : (
         q.parts.filter((p) => missed.includes(p.label)).map((p) => (
           <form key={p.label} className="space-y-2" onSubmit={(e) => { e.preventDefault(); setChecked((c) => ({ ...c, [p.label]: matches(values[p.label] ?? '', p.answer) })); }}>
-            <p className="text-sm"><span className="font-mono text-amber">{p.label})</span> <Tex>{p.ask}</Tex></p>
+            <p className="text-sm"><span className="font-mono text-brand">{p.label})</span> <Tex>{p.ask}</Tex></p>
             <div className="flex gap-2">
               <MathKeypad value={values[p.label] ?? ''} onChange={(v) => setValues((s) => ({ ...s, [p.label]: v }))} label={`${no}${p.label} qayta javob`} compact />
               <button className="btn self-start">Tekshirish</button>
@@ -60,9 +60,9 @@ function Mistake({ no, missed }: { no: number; missed: string[] }) {
         ))
       )}
 
-      {level > 0 && <p className="border-l-2 border-amber bg-raised px-3 py-2 text-sm"><Tex>{q.hint}</Tex></p>}
-      {level > 1 && <p className="border-l-2 border-cyan bg-raised px-3 py-2 text-sm"><Tex>{q.solution}</Tex></p>}
-      {ai && <p className="border-l-2 border-cyan px-3 py-2 text-sm"><Tex>{ai}</Tex></p>}
+      {level > 0 && <p className="rounded-xl bg-spark-soft px-4 py-3 text-sm"><Tex>{q.hint}</Tex></p>}
+      {level > 1 && <p className="rounded-xl bg-mint-soft px-4 py-3 text-sm"><Tex>{q.solution}</Tex></p>}
+      {ai && <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm"><Tex>{ai}</Tex></p>}
 
       <div className="flex flex-wrap gap-2">
         {level < 2 && <button className="btn text-xs" onClick={() => setLevel(level + 1)}>{level ? <Eye size={14} /> : <Lightbulb size={14} />} {level ? 'Yechimni ko\'rish' : 'Maslahat'}</button>}
@@ -71,7 +71,7 @@ function Mistake({ no, missed }: { no: number; missed: string[] }) {
       </div>
 
       {drill && (
-        <div className="border border-rule p-3">
+        <div className="rounded-xl border border-line p-4">
           <p className="mb-2 text-sm"><Tex>{drill.question}</Tex></p>
           <MathKeypad value={drillValue} onChange={setDrillValue} label="Mikro-mashq javobi" compact />
           {drillValue && matches(drillValue, drill.answer) && <p className="mt-2 text-sm text-good">To'g'ri.</p>}

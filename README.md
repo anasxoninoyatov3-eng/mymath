@@ -11,7 +11,8 @@ npm run dev
 
 | Path | Purpose |
 | --- | --- |
-| `src/components/Hero3DCanvas.tsx` | Interactive 3D hero sculpture |
+| `src/index.css` | Design tokens and shared classes (`.card`, `.btn`, `.field`, `.chip`) |
+| `src/components/Hero3DCanvas.tsx` | 3D hero scene |
 | `src/components/InteractivePracticeBoard.tsx` | Step-by-step practice with graphing board |
 | `src/components/tutor/` | Step solver, voice, visual and mistake-analyzer modes |
 | `src/components/exam/` | Fullscreen exam engine, answer sheet, calculator, scratchpad, results |

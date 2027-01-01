@@ -41,11 +41,11 @@ export const LoginPage = () => {
         <input className="field" type="email" required placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input className="field" type="password" required placeholder="Parol" aria-label="Parol" value={password} onChange={(e) => setPassword(e.target.value)} />
         {error && <p className="text-sm text-bad" role="alert">{error}</p>}
-        <button className="btn btn-amber w-full !py-3">Kirish</button>
+        <button className="btn btn-primary w-full !py-3">Kirish</button>
       </form>
       <GoogleButton />
       <TelegramButton />
-      <p className="text-center text-sm text-muted">Hisobingiz yo'qmi? <Link to="/register" className="font-bold text-cyan">Ro'yxatdan o'ting</Link></p>
+      <p className="text-center text-sm text-muted">Hisobingiz yo'qmi? <Link to="/register" className="font-bold text-brand">Ro'yxatdan o'ting</Link></p>
     </AuthSheet>
   );
 };

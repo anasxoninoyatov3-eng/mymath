@@ -22,7 +22,7 @@ export function StepSolverAI({ problem, step, stepIndex, hintCount, showHint, wr
     <div className="space-y-3">
       <p className="text-sm text-muted">Maslahat faqat so'raganingizda, bir qatordan ochiladi.</p>
       {step.hints.slice(0, hintCount).map((h, i) => (
-        <p key={`${stepIndex}-${i}`} className="border-l-2 border-amber bg-raised px-3 py-2 text-sm"><Tex>{h}</Tex></p>
+        <p key={`${stepIndex}-${i}`} className="card flex items-start gap-3 !rounded-2xl p-4 text-sm"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{i + 1}</span><span><Tex>{h}</Tex></span></p>
       ))}
       {hintCount < step.hints.length ? (
         <button className="btn w-full" onClick={showHint}><Lightbulb size={15} /> Maslahat ({hintCount}/{step.hints.length})</button>
@@ -31,7 +31,7 @@ export function StepSolverAI({ problem, step, stepIndex, hintCount, showHint, wr
           {loading ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} AI dan yana bitta qator
         </button>
       )}
-      {ai && <p className="border-l-2 border-cyan bg-raised px-3 py-2 text-sm"><Tex>{ai}</Tex></p>}
+      {ai && <p className="rounded-2xl bg-mint-soft p-4 text-sm"><Tex>{ai}</Tex></p>}
     </div>
   );
 }

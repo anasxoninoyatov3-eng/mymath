@@ -24,7 +24,7 @@ function Timer({ deadline, onExpire }: { deadline: number; onExpire: () => void 
   useEffect(() => { if (left === 0) onExpire(); }, [left, onExpire]);
   const urgent = left <= 600;
   return (
-    <div role="timer" className={`flex items-center gap-2 border px-3 py-1 font-mono text-lg font-bold tabular-nums ${urgent ? 'animate-pulse border-bad bg-bad/15 text-bad' : 'border-rule text-ivory'}`}>
+    <div role="timer" className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${urgent ? 'animate-pulse border-bad/40 bg-bad-soft text-bad' : 'border-line bg-surface text-fg'}`}>
       <Clock size={16} />
       {String(Math.floor(left / 60)).padStart(3, '0')}:{String(left % 60).padStart(2, '0')}
     </div>
@@ -85,12 +85,12 @@ function Lobby() {
   const start = useExamStore((s) => s.start);
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <div className="sheet p-6 sm:p-8">
-        <p className="label">Imtihon rejimi</p>
+      <div className="card p-6 sm:p-10">
+        <p className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">Imtihon rejimi</p>
         <h1 className="mt-2 text-3xl font-extrabold">Milliy Sertifikat: Matematika</h1>
-        <dl className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
+        <dl className="mt-6 grid gap-3 sm:grid-cols-3">
           {[['1-qism', '1-35: test (A, B, C, D)'], ['2-qism', '36-45: ochiq, a va b'], ['Vaqt', `${EXAM_MINUTES} daqiqa`]].map(([k, v]) => (
-            <div key={k} className="bg-raised p-4"><dt className="label">{k}</dt><dd className="mt-1 text-sm font-semibold">{v}</dd></div>
+            <div key={k} className="rounded-2xl bg-canvas p-4"><dt className="label">{k}</dt><dd className="mt-1 text-sm font-semibold">{v}</dd></div>
           ))}
         </dl>
         <ul className="mt-6 space-y-2 text-sm text-muted">
@@ -99,7 +99,7 @@ function Lobby() {
           <li>Nusxalash, joylash va o'ng tugma o'chiriladi.</li>
           <li>Kalkulyator, qoralama va matematik klaviatura mavjud.</li>
         </ul>
-        <button className="btn btn-amber mt-8 w-full !py-3" onClick={() => { enterFullscreen(); start(); }}>
+        <button className="btn btn-primary mt-8 w-full !py-3" onClick={() => { enterFullscreen(); start(); }}>
           <Maximize size={17} /> Imtihonni boshlash
         </button>
       </div>
@@ -136,19 +136,24 @@ export function ExamFullscreenEngine() {
   const unanswered = confirm ? gradeItems(answers).filter((i) => !i.answered).length : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex select-none flex-col bg-ink">
-      <header className="flex flex-wrap items-center gap-2 border-b border-rule bg-panel px-3 py-2">
+    <div className="fixed inset-0 z-50 flex select-none flex-col bg-canvas">
+      <header className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-4 py-3">
         <span className="label mr-auto hidden sm:block">Milliy Sertifikat / Matematika</span>
         <Timer deadline={deadline} onExpire={submit} />
         {violations.length > 0 && <span className="flex items-center gap-1 font-mono text-xs text-bad" title="Qoidabuzarliklar"><ShieldAlert size={14} /> {violations.length}</span>}
-        <button className={`btn !p-2 ${calc ? '!border-cyan' : ''}`} onClick={() => setCalc((v) => !v)} aria-label="Kalkulyator"><Calculator size={16} /></button>
+        <button className={`btn !p-2 ${calc ? '!border-brand' : ''}`} onClick={() => setCalc((v) => !v)} aria-label="Kalkulyator"><Calculator size={16} /></button>
         <button className="btn !p-2" onClick={() => setPad(true)} aria-label="Qoralama"><PenLine size={16} /></button>
         <button className="btn !p-2 lg:hidden" onClick={() => setSheet(true)} aria-label="Javoblar varaqasi"><LayoutList size={16} /></button>
-        <button className="btn btn-amber !py-2" onClick={() => setConfirm(true)}><Send size={14} /> Yakunlash</button>
+        <button className="btn btn-primary !py-2" onClick={() => setConfirm(true)}><Send size={14} /> Yakunlash</button>
       </header>
 
+      <div className="flex items-center gap-2 border-b border-line bg-mint-soft px-4 py-1.5 text-xs font-bold text-good">
+        <span className="h-2 w-2 rounded-full bg-mint" /> Nazorat faol: oynadan chiqsangiz imtihon bloklanadi
+        <span className="ml-auto text-muted">{Object.values(answers).filter(Boolean).length} ta javob belgilangan</span>
+      </div>
+
       {warning && (
-        <div className="flex items-center gap-3 border-b border-bad bg-bad/15 px-4 py-2 text-sm" role="alert">
+        <div className="flex items-center gap-3 border-b border-bad/30 bg-bad-soft px-4 py-2 text-sm" role="alert">
           <ShieldAlert size={16} className="shrink-0 text-bad" /> <span className="flex-1">Ogohlantirish: {warning}.</span>
           <button onClick={dismiss} aria-label="Yopish"><X size={15} /></button>
         </div>
@@ -156,10 +161,10 @@ export function ExamFullscreenEngine() {
 
       <div className="flex min-h-0 flex-1">
         <div ref={main} className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-8">
-          <article className="mx-auto max-w-2xl">
+          <article className="card mx-auto max-w-2xl p-5 sm:p-8">
             <div className="flex items-center justify-between">
               <p className="label">{q.no}-topshiriq / {EXAM_QUESTIONS.length} &nbsp;·&nbsp; {q.topic}</p>
-              <button className={`btn !py-1 text-xs ${flags.includes(q.no) ? '!border-cyan text-cyan' : ''}`} onClick={() => toggleFlag(q.no)} aria-pressed={flags.includes(q.no)}><Flag size={13} /> Belgilash</button>
+              <button className={`btn !py-1 text-xs ${flags.includes(q.no) ? '!border-brand text-brand' : ''}`} onClick={() => toggleFlag(q.no)} aria-pressed={flags.includes(q.no)}><Flag size={13} /> Belgilash</button>
             </div>
             <p className="mt-5 text-xl leading-relaxed"><Tex>{q.text}</Tex></p>
 
@@ -169,8 +174,8 @@ export function ExamFullscreenEngine() {
                   const on = answers[answerKey(q.no)] === String(i);
                   return (
                     <button key={i} onClick={() => answer(answerKey(q.no), String(i))} aria-pressed={on}
-                      className={`flex items-center gap-4 border p-4 text-left ${on ? 'border-amber bg-amber/10' : 'border-rule bg-panel hover:border-cyan'}`}>
-                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border font-mono text-sm font-bold ${on ? 'border-amber bg-amber text-ink' : 'border-rule'}`}>{LETTERS[i]}</span>
+                      className={`flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition ${on ? 'border-brand bg-brand-soft' : 'border-line bg-surface hover:border-brand/50'}`}>
+                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border font-mono text-sm font-bold ${on ? 'border-brand bg-brand text-white' : 'border-line'}`}>{LETTERS[i]}</span>
                       <Tex>{opt}</Tex>
                     </button>
                   );
@@ -179,8 +184,8 @@ export function ExamFullscreenEngine() {
             ) : (
               <div className="mt-6 space-y-5">
                 {q.parts.map((p) => (
-                  <div key={`${q.no}${p.label}`} className="sheet p-4">
-                    <p className="mb-3"><span className="mr-2 font-mono font-bold text-amber">{p.label})</span><Tex>{p.ask}</Tex></p>
+                  <div key={`${q.no}${p.label}`} className="rounded-2xl bg-canvas p-4">
+                    <p className="mb-3"><span className="mr-2 font-mono font-bold text-brand">{p.label})</span><Tex>{p.ask}</Tex></p>
                     <MathKeypad value={answers[answerKey(q.no, p.label)] ?? ''} onChange={(v) => answer(answerKey(q.no, p.label), v)} label={`${q.no}${p.label} javobi`} compact />
                   </div>
                 ))}
@@ -194,9 +199,9 @@ export function ExamFullscreenEngine() {
           </article>
         </div>
 
-        <aside className="hidden w-64 shrink-0 overflow-y-auto border-l border-rule bg-panel p-3 lg:block"><OMRSheet /></aside>
+        <aside className="hidden w-64 shrink-0 overflow-y-auto border-l border-line bg-surface p-3 lg:block"><OMRSheet /></aside>
         {sheet && (
-          <aside className="fixed inset-y-0 right-0 z-[52] w-72 overflow-y-auto border-l border-rule bg-panel p-3 lg:hidden">
+          <aside className="fixed inset-y-0 right-0 z-[52] w-72 overflow-y-auto border-l border-line bg-surface p-3 lg:hidden">
             <button className="btn mb-3 !p-2" onClick={() => setSheet(false)} aria-label="Yopish"><X size={15} /></button>
             <OMRSheet onJump={() => setSheet(false)} />
           </aside>
@@ -207,26 +212,26 @@ export function ExamFullscreenEngine() {
       {pad && <Scratchpad onClose={() => setPad(false)} />}
 
       {!fullscreen && canFullscreen() && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-ink/97 p-4" role="alertdialog" aria-label="To'liq ekran talab qilinadi">
-          <div className="sheet max-w-sm p-6 text-center">
-            <ShieldAlert size={32} className="mx-auto text-amber" />
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-canvas/95 p-4" role="alertdialog" aria-label="To'liq ekran talab qilinadi">
+          <div className="card max-w-sm p-6 text-center">
+            <ShieldAlert size={32} className="mx-auto text-brand" />
             <p className="mt-3 font-bold">Imtihon faqat to'liq ekranda davom etadi</p>
             <p className="mt-1 text-sm text-muted">Vaqt to'xtamaydi.</p>
             <div className="mt-4 flex justify-center"><Timer deadline={deadline} onExpire={submit} /></div>
-            <button className="btn btn-amber mt-4 w-full" onClick={enterFullscreen}><Maximize size={15} /> To'liq ekranga qaytish</button>
+            <button className="btn btn-primary mt-4 w-full" onClick={enterFullscreen}><Maximize size={15} /> To'liq ekranga qaytish</button>
             <button className="mt-3 text-xs text-muted underline" onClick={submit}>Imtihonni yakunlash</button>
           </div>
         </div>
       )}
 
       {confirm && (
-        <div className="fixed inset-0 z-[65] grid place-items-center bg-black/70 p-4" role="alertdialog" aria-label="Yakunlashni tasdiqlash">
-          <div className="sheet max-w-sm p-6">
+        <div className="fixed inset-0 z-[65] grid place-items-center bg-fg/40 backdrop-blur-sm p-4" role="alertdialog" aria-label="Yakunlashni tasdiqlash">
+          <div className="card max-w-sm p-6">
             <p className="font-bold">Imtihonni yakunlaysizmi?</p>
             <p className="mt-1 text-sm text-muted">Javobsiz bandlar: {unanswered}. Yakunlagach o'zgartirib bo'lmaydi.</p>
             <div className="mt-5 flex justify-end gap-2">
               <button className="btn" onClick={() => setConfirm(false)}>Davom etish</button>
-              <button className="btn btn-amber" onClick={submit}>Yakunlash</button>
+              <button className="btn btn-primary" onClick={submit}>Yakunlash</button>
             </div>
           </div>
         </div>

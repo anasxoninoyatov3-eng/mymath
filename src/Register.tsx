@@ -51,7 +51,7 @@ export const RegisterPage = () => {
         <form onSubmit={verify} className="space-y-3">
           <input className="field text-center text-xl tracking-widest" inputMode="numeric" maxLength={6} required aria-label="Tasdiqlash kodi" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
           {error && <p className="text-sm text-bad" role="alert">{error}</p>}
-          <button className="btn btn-amber w-full !py-3">Tasdiqlash</button>
+          <button className="btn btn-primary w-full !py-3">Tasdiqlash</button>
         </form>
         <button className="btn w-full" onClick={() => sendVerificationCode(form.email)}>Kodni qayta yuborish</button>
         <button className="w-full text-sm text-muted underline" onClick={() => navigate('/dashboard')}>Keyinroq tasdiqlayman</button>
@@ -67,11 +67,11 @@ export const RegisterPage = () => {
             value={form[f.name]} onChange={(e) => setForm((v) => ({ ...v, [f.name]: e.target.value }))} />
         ))}
         {error && <p className="text-sm text-bad" role="alert">{error}</p>}
-        <button className="btn btn-amber w-full !py-3">Hisob yaratish</button>
+        <button className="btn btn-primary w-full !py-3">Hisob yaratish</button>
       </form>
       <GoogleButton />
       <TelegramButton />
-      <p className="text-center text-sm text-muted">Hisobingiz bormi? <Link to="/login" className="font-bold text-cyan">Kirish</Link></p>
+      <p className="text-center text-sm text-muted">Hisobingiz bormi? <Link to="/login" className="font-bold text-brand">Kirish</Link></p>
     </AuthSheet>
   );
 };

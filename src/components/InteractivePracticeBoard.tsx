@@ -74,29 +74,29 @@ export function InteractivePracticeBoard() {
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(340px,1fr)]">
       <section className="min-w-0 space-y-3">
-        <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Masalalar">
+        <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Masalalar">
           {PRACTICE_PROBLEMS.map((p, i) => (
-            <button key={p.id} role="tab" aria-selected={i === index} onClick={() => open(i)} className={`btn shrink-0 !py-1.5 text-xs ${i === index ? 'btn-amber' : ''}`}>
+            <button key={p.id} role="tab" aria-selected={i === index} onClick={() => open(i)} className={`btn shrink-0 !rounded-full text-xs ${i === index ? 'btn-primary' : ''}`}>
               <span className="font-mono">{String(i + 1).padStart(2, '0')}</span> {p.title}
             </button>
           ))}
         </div>
 
-        <div className="sheet p-4">
-          <p className="label">{problem.topic}</p>
+        <div className="card p-5">
+          <p className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">{problem.topic}</p>
           <p className="mt-1 text-lg leading-relaxed"><Tex>{problem.statement}</Tex></p>
         </div>
 
-        <div className="sheet p-1">
+        <div className="card overflow-hidden">
           <FunctionPlot graph={graph} resetKey={problem.id} />
         </div>
 
-        <div className="sheet p-4">
+        <div className="card p-5">
           <ol className="space-y-2">
             {problem.steps.slice(0, stepIndex).map((s, i) => (
               <li key={i} className="flex gap-3 text-sm text-muted">
-                <Check size={16} className="mt-0.5 shrink-0 text-good" />
-                <span><Tex>{s.ask}</Tex> <span className="text-ivory">{s.done}</span></span>
+                <Check size={16} className="mt-0.5 shrink-0 text-mint" />
+                <span><Tex>{s.ask}</Tex> <span className="text-fg">{s.done}</span></span>
               </li>
             ))}
           </ol>
@@ -104,7 +104,7 @@ export function InteractivePracticeBoard() {
           {finished ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <span className="font-semibold text-good">Masala yechildi.</span>
-              <button className="btn btn-amber" onClick={() => open((index + 1) % PRACTICE_PROBLEMS.length)}>Keyingi masala <ChevronRight size={16} /></button>
+              <button className="btn btn-primary" onClick={() => open((index + 1) % PRACTICE_PROBLEMS.length)}>Keyingi masala <ChevronRight size={16} /></button>
               <button className="btn" onClick={() => open(index)}><RotateCcw size={14} /> Qayta</button>
             </div>
           ) : (
@@ -113,11 +113,11 @@ export function InteractivePracticeBoard() {
               <p className="text-base"><Tex>{step.ask}</Tex></p>
               <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); submit(input); }}>
                 <MathKeypad value={input} onChange={setInput} label="Qadam javobi" compact />
-                <button className="btn btn-amber self-start" type="submit">Tekshirish <CornerDownLeft size={14} /></button>
+                <button className="btn btn-primary self-start" type="submit">Tekshirish <CornerDownLeft size={14} /></button>
               </form>
-              {wrong && <p className="border-l-2 border-bad pl-3 text-sm" role="alert"><Tex>{wrong}</Tex></p>}
+              {wrong && <p className="rounded-xl bg-bad-soft px-4 py-3 text-sm text-bad" role="alert"><Tex>{wrong}</Tex></p>}
               {stuck && hintCount < step.hints.length && (
-                <button className="btn !border-cyan" onClick={showHint}><Lightbulb size={14} /> Qiynalyapsizmi? Bitta maslahat</button>
+                <button className="btn !border-spark !text-spark" onClick={showHint}><Lightbulb size={14} /> Qiynalyapsizmi? Bitta maslahat</button>
               )}
             </div>
           )}

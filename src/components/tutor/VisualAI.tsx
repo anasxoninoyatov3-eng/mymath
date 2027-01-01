@@ -55,14 +55,14 @@ export function VisualAI({ problem, plot, clearPlots, plotted }: TutorContext) {
       <p className="text-sm text-muted">Chap paneldagi chizma har qadamda o'zi yangilanadi. Qo'shimcha obyekt chizdiring:</p>
       <form onSubmit={submit} className="flex gap-2">
         <input className="field" value={text} onChange={(e) => setText(e.target.value)} placeholder="y = 2sin(x)" aria-label="Funksiya" />
-        <button className="btn btn-amber" disabled={loading} aria-label="Chizish">{loading ? <Loader2 size={15} className="animate-spin" /> : <LineChart size={15} />}</button>
+        <button className="btn btn-primary" disabled={loading} aria-label="Chizish">{loading ? <Loader2 size={15} className="animate-spin" /> : <LineChart size={15} />}</button>
       </form>
       <div className="flex flex-wrap gap-2">
         {shortcuts.map((s) => (
           <button key={s.label} className="btn !py-1 text-xs" onClick={() => (s.expr ? add(s.expr) : derivative())}>{s.label}</button>
         ))}
       </div>
-      {note && <p className="text-sm text-cyan">{note}</p>}
+      {note && <p className="text-sm text-brand">{note}</p>}
       {plotted.length > 0 && <button className="btn w-full" onClick={() => { clearPlots(); setNote(''); }}><Trash2 size={14} /> Qo'shilganlarni o'chirish</button>}
     </div>
   );

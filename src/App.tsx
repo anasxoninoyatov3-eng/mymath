@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
@@ -16,11 +16,10 @@ const ProfilePage = lazy(() => import('@/Profile').then((m) => ({ default: m.Pro
 const AdminPanel = lazy(() => import('@/AdminPanel').then((m) => ({ default: m.AdminPanel })));
 
 export const App = () => {
-  useEffect(() => { document.documentElement.classList.add('dark'); }, []);
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<div className="grid h-screen place-items-center"><Loader2 className="animate-spin text-amber" /></div>}>
+      <Suspense fallback={<div className="grid h-screen place-items-center"><Loader2 className="animate-spin text-brand" /></div>}>
         <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />

@@ -19,15 +19,15 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-rule bg-ink/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-lg">
+        <div className="mx-auto flex h-18 max-w-7xl items-center gap-3 px-4">
           <Link to="/" className="flex items-center gap-2 font-extrabold tracking-tight">
-            <Compass size={20} className="text-amber" /> <span className="hidden sm:inline">MyMath</span>
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white"><Compass size={19} /></span> <span className="hidden sm:inline">MyMath</span>
           </Link>
           <nav className="flex flex-1 items-center gap-1 overflow-x-auto" aria-label="Asosiy">
             {links.map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} className={({ isActive }) =>
-                `flex shrink-0 items-center gap-1.5 border-b-2 px-2.5 py-4 text-sm font-semibold ${isActive ? 'border-amber text-ivory' : 'border-transparent text-muted hover:text-ivory'}`}>
+                `flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold ${isActive ? 'bg-brand-soft text-brand' : 'text-muted hover:bg-tint hover:text-fg'}`}>
                 <Icon size={15} /> {label}
               </NavLink>
             ))}

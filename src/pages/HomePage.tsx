@@ -1,79 +1,76 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Timer, PenTool, Mic, LineChart, SearchCheck, ListOrdered } from 'lucide-react';
-import type { SculptureParams } from '@/components/Hero3DCanvas';
+import { ArrowRight, Timer, Mic, LineChart, SearchCheck, ListOrdered, ClipboardCheck, Sparkles, Check } from 'lucide-react';
 import { Formula } from '@/components/Tex';
 
 const Hero3DCanvas = lazy(() => import('@/components/Hero3DCanvas'));
 
-const SLIDERS: { key: keyof SculptureParams; label: string; min: number; max: number }[] = [
-  { key: 'frequency', label: 'Chastota', min: 0.5, max: 5 },
-  { key: 'amplitude', label: 'Amplituda', min: 0, max: 1 },
-  { key: 'curvature', label: 'Egrilik', min: -1, max: 1 },
-  { key: 'morph', label: "Egar / to'lqin", min: 0, max: 1 },
+const BADGES = [
+  { icon: Mic, text: 'Voice AI Ustoz faol', tone: 'bg-brand-soft text-brand', at: 'left-0 top-6 sm:left-2 sm:top-14' },
+  { icon: ClipboardCheck, text: '45 ta Milliy Sertifikat savoli', tone: 'bg-spark-soft text-spark', at: 'right-0 top-0 sm:right-2 sm:top-4' },
+  { icon: LineChart, text: 'Jonli grafik tahlil', tone: 'bg-mint-soft text-good', at: 'bottom-2 left-6 sm:bottom-10 sm:left-10' },
 ];
 
 const MODES = [
-  { icon: ListOrdered, title: 'Qadam-baqadam', text: "Qotib qolganda bitta qator maslahat." },
-  { icon: Mic, title: 'Ovozli ustoz', text: "Fikringizni ayting, qisqa javob eshiting." },
-  { icon: LineChart, title: 'Vizual', text: 'Funksiya, uchburchak va yuza shu zahoti chiziladi.' },
-  { icon: SearchCheck, title: 'Xato analizator', text: 'Aynan qaysi qatorda xato borligini ko\'rsatadi.' },
+  { icon: ListOrdered, tone: 'bg-brand-soft text-brand', title: 'Qadam-baqadam AI', text: "Qotib qolsangiz, bitta mantiqiy maslahat ochiladi." },
+  { icon: Mic, tone: 'bg-spark-soft text-spark', title: 'Voice AI Ustoz', text: "O'zbekcha gapiring, ustoz ovoz bilan javob beradi." },
+  { icon: LineChart, tone: 'bg-mint-soft text-good', title: 'Vizual AI', text: 'Grafik va shakllar taxtaning o\'ziga chiziladi.' },
+  { icon: SearchCheck, tone: 'bg-bad-soft text-bad', title: 'Xato analizator', text: "Xato qatorni ko'rsatadi va o'xshash mashq beradi." },
 ];
 
 export function HomePage() {
-  const [params, setParams] = useState<SculptureParams>({ frequency: 2, amplitude: 0.45, curvature: 0.6, morph: 0.25 });
-
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-16">
-      <section className="grid items-stretch gap-6 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col justify-center">
-          <p className="label">Milliy sertifikat / Matematika</p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            O'qib emas,<br /><span className="text-amber">yechib</span> tayyorlaning.
-          </h1>
-          <p className="mt-5 max-w-md text-muted">45 topshiriqlik sinov imtihoni, har bir qadamni tekshiradigan AI ustozlar va jonli chizma taxtasi.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to="/practice" className="btn btn-amber !px-5 !py-3"><PenTool size={17} /> Live AI Amaliyot <ArrowUpRight size={16} /></Link>
-            <Link to="/exam" className="btn !px-5 !py-3"><Timer size={17} /> Milliy Sertifikat imtihoni</Link>
+    <>
+      <section className="relative overflow-hidden bg-surface">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_82%_30%,#eff6ff_0%,transparent_70%),radial-gradient(45%_55%_at_55%_95%,#ecfdf5_0%,transparent_70%)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:py-8">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-bold text-muted shadow-card">
+              <Sparkles size={14} className="text-brand" /> Milliy Sertifikat: Matematika
+            </p>
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] sm:text-5xl xl:text-6xl">
+              Matematikani <span className="text-brand">sun'iy intellekt</span> bilan oson va tez o'zlashtiring
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">O'qib o'tirmang, yeching. To'rtta AI ustoz har qadamda yoningizda, imtihon esa haqiqiysidek.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/practice" className="btn btn-primary !rounded-2xl !px-6 !py-4 !text-base">Bepul boshlash — Live AI <ArrowRight size={18} /></Link>
+              <Link to="/exam" className="btn !rounded-2xl !px-6 !py-4 !text-base"><Timer size={18} /> Demo Imtihon (Fullscreen)</Link>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-muted">
+              {['Bepul', "O'zbek tilida", "Ro'yxatsiz sinab ko'rish mumkin"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5"><Check size={16} className="text-mint" /> {t}</li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        <div className="sheet flex flex-col">
-          <div className="flex items-center justify-between border-b border-rule px-4 py-2">
-            <span className="label">Jonli model</span>
-            <span className="text-xs text-cyan">
-              <Formula tex={`z = ${params.curvature.toFixed(1)}(u^2 - v^2)\\,(1-m) + ${params.amplitude.toFixed(2)}\\sin(${params.frequency.toFixed(1)}u)\\cos(${params.frequency.toFixed(1)}v)\\,m`} />
+          <div className="relative h-[380px] sm:h-[520px]">
+            <Suspense fallback={<div className="grid h-full place-items-center text-sm text-muted">3D sahna yuklanmoqda</div>}>
+              <Hero3DCanvas />
+            </Suspense>
+            {BADGES.map(({ icon: Icon, text, tone, at }) => (
+              <span key={text} className={`absolute flex items-center gap-2 rounded-full border border-line bg-surface/90 py-1.5 pl-1.5 pr-4 text-xs font-bold shadow-float backdrop-blur sm:text-sm ${at}`}>
+                <span className={`grid h-7 w-7 place-items-center rounded-full ${tone}`}><Icon size={14} /></span> {text}
+              </span>
+            ))}
+            <span className="card absolute bottom-16 right-0 hidden px-4 py-3 sm:block">
+              <Formula tex={'\\int_0^2 x^2\\,dx = \\tfrac{8}{3}'} />
             </span>
           </div>
-          <div className="h-[340px] sm:h-[420px]">
-            <Suspense fallback={<p className="label p-6">3D model yuklanmoqda</p>}>
-              <Hero3DCanvas params={params} />
-            </Suspense>
-          </div>
-          <div className="grid gap-x-6 gap-y-3 border-t border-rule p-4 sm:grid-cols-2">
-            {SLIDERS.map((s) => (
-              <label key={s.key} className="block">
-                <span className="label flex justify-between"><span>{s.label}</span><span className="text-ivory">{params[s.key].toFixed(2)}</span></span>
-                <input type="range" min={s.min} max={s.max} step={0.01} value={params[s.key]} className="w-full accent-amber"
-                  onChange={(e) => setParams((p) => ({ ...p, [s.key]: Number(e.target.value) }))} />
-              </label>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
-        {MODES.map(({ icon: Icon, title, text }, i) => (
-          <Link to="/practice" key={title} className="group border-b border-r border-rule bg-panel p-5 hover:bg-raised">
-            <div className="flex items-center justify-between">
-              <Icon size={20} className="text-cyan" />
-              <span className="label">0{i + 1}</span>
-            </div>
-            <h2 className="mt-6 font-bold group-hover:text-amber">{title}</h2>
-            <p className="mt-1 text-sm text-muted">{text}</p>
-          </Link>
-        ))}
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <h2 className="text-3xl font-extrabold">Bitta masala, to'rtta ustoz</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {MODES.map(({ icon: Icon, tone, title, text }) => (
+            <Link to="/practice" key={title} className="card group p-6 transition hover:-translate-y-1 hover:shadow-float">
+              <span className={`chip ${tone}`}><Icon size={20} /></span>
+              <h3 className="mt-5 text-lg font-extrabold group-hover:text-brand">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </Link>
+          ))}
+        </div>
       </section>
-    </div>
+    </>
   );
 }
