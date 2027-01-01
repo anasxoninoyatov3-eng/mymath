@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
-import { Loader2, Send } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 
 // flat symbol tiles scattered around the form: [symbol, left %, top %, turn, colour]
@@ -16,7 +16,7 @@ const TILES: [string, number, number, number, string][] = [
 /** Shared frame for the sign-in and sign-up screens. */
 export function AuthSheet({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-[calc(100vh-4.5rem)] lg:min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10">
+    <div className="relative flex min-h-[calc(100vh-4.5rem)] flex-col items-center justify-center overflow-hidden px-4 py-10">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <span className="absolute inset-x-0 top-[12%] text-center font-display text-[24vw] font-bold leading-none tracking-[-0.04em] text-brand opacity-[0.12]">MATH</span>
         <div className="checker" />
@@ -82,8 +82,8 @@ export function TelegramButton() {
 
   return (
     <>
-      <button type="button" className="tg-auth-button btn w-full !py-3">
-        <Send size={17} className="text-brand" /> Telegram orqali kirish
+      <button type="button" className="tg-auth-button btn !flex !w-full !justify-center !py-3">
+        Telegram orqali kirish
       </button>
       {error && <p className="text-sm text-bad" role="alert">{error}</p>}
     </>

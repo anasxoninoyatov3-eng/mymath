@@ -110,7 +110,7 @@ export const GroupPage = () => {
         </div>
       </section>
 
-      <aside className="card flex h-[70vh] min-h-[420px] flex-col p-4 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
+      <aside className="card flex h-[70vh] min-h-[420px] flex-col p-4 lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)]">
         <h2 className="text-lg font-bold">Guruh suhbati</h2>
         {room?.on && (
           <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted"><Users size={14} /> {room.members.length} a’zo: {room.members.slice(0, 6).join(', ')}</p>

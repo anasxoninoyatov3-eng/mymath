@@ -30,7 +30,7 @@ const TABS = [
 export function TutorHub({ context }: { context: TutorContext }) {
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('steps');
   return (
-    <aside className="card flex min-h-[520px] flex-col xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)]">
+    <aside className="card flex min-h-[520px] flex-col xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)]">
       <div className="m-3 mb-0 grid grid-cols-4 gap-1 rounded-2xl bg-tint p-1" role="tablist" aria-label="AI rejimlari">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}

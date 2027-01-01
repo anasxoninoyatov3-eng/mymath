@@ -52,7 +52,7 @@ export const DashboardPage = () => {
         </ol>
       </section>
 
-      <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
+      <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
         <div className="flex flex-col items-center">
           <p className="relative mb-3 rounded-2xl border-2 border-line bg-white px-4 py-2 text-center text-sm font-bold">
             {done === 0 ? 'Birinchi yulduzni bosing, birga yechamiz!' : done < PRACTICE_PROBLEMS.length ? 'Zo‘r ketyapsiz! Keyingisiga o‘tamizmi?' : 'Hammasi yechildi. Endi imtihon!'}
