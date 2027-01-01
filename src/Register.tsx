@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useUserStore } from '@/userStore';
-import { AuthSheet, GoogleButton } from '@/components/AuthSheet';
+import { AuthSheet, GoogleButton, TelegramButton } from '@/components/AuthSheet';
 
 const FIELDS = [
   { name: 'firstName', type: 'text', label: 'Ism', required: true },
@@ -70,6 +70,7 @@ export const RegisterPage = () => {
         <button className="btn btn-amber w-full !py-3">Hisob yaratish</button>
       </form>
       <GoogleButton />
+      <TelegramButton />
       <p className="text-center text-sm text-muted">Hisobingiz bormi? <Link to="/login" className="font-bold text-cyan">Kirish</Link></p>
     </AuthSheet>
   );

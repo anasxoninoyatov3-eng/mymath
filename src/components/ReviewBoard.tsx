@@ -90,7 +90,7 @@ export function ReviewBoard() {
     <div className="mx-auto max-w-3xl space-y-4">
       <Link to="/practice" className="btn"><ArrowLeft size={15} /> Amaliyot taxtasi</Link>
       <h1 className="text-2xl font-extrabold">Xatolar ustida ishlash</h1>
-      {numbers.length === 0 && <p className="text-muted">Ko'rib chiqiladigan xato yo'q. Avval demo imtihonni yakunlang.</p>}
+      {numbers.length === 0 && <p className="text-muted">Ko'rib chiqiladigan xato yo'q. Avval imtihonni yakunlang.</p>}
       {numbers.map((no) => <Mistake key={no} no={no} missed={missed.filter((i) => i.no === no).map((i) => i.key.slice(String(no).length))} />)}
     </div>
   );

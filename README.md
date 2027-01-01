@@ -16,7 +16,7 @@ npm run dev
 | `src/components/tutor/` | Step solver, voice, visual and mistake-analyzer modes |
 | `src/components/exam/` | Fullscreen exam engine, answer sheet, calculator, scratchpad, results |
 | `src/components/MathKeypad.tsx` | LaTeX keypad |
-| `src/data/` | Practice problems and the 45-task demo exam (`EXAM_MINUTES` sets the duration) |
+| `src/data/` | Practice problems and the 45-task mock exam (`EXAM_MINUTES` sets the duration) |
 | `src/lib/` | Math parser, solution checker, scoring, voice and AI clients |
 | `api/` | Server functions; provider keys live only here (see `.env.example`) |
 

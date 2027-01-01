@@ -116,6 +116,19 @@ export function apiPlugin(): Plugin {
           return;
         }
 
+        if (url === '/api/telegram') {
+          try {
+            await runHandler(server, '/api/telegram.ts', req, res);
+          } catch (err) {
+            console.error('telegram error:', err);
+            if (!res.headersSent) {
+              res.statusCode = 500;
+              res.end();
+            }
+          }
+          return;
+        }
+
         next();
       });
     },

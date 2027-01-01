@@ -12,6 +12,8 @@ interface ExamState {
   answers: Answers;
   flags: number[];
   violations: Violation[];
+  /** Why the attempt was locked; empty when it ended normally. */
+  blocked: string;
   scratch: string;
   start: () => void;
   finish: () => void;
@@ -19,11 +21,11 @@ interface ExamState {
   goto: (no: number) => void;
   answer: (key: string, value: string) => void;
   toggleFlag: (no: number) => void;
-  addViolation: (reason: string) => void;
+  block: (reason: string) => void;
   setScratch: (data: string) => void;
 }
 
-const blank = { status: 'idle' as const, deadline: 0, current: 1, answers: {}, flags: [], violations: [], scratch: '' };
+const blank = { status: 'idle' as const, deadline: 0, current: 1, answers: {}, flags: [], violations: [], blocked: '', scratch: '' };
 
 /** Persisted so that an accidental reload resumes the same attempt with the same deadline. */
 export const useExamStore = create<ExamState>()(
@@ -36,7 +38,9 @@ export const useExamStore = create<ExamState>()(
       goto: (current) => set({ current }),
       answer: (key, value) => set((s) => (s.status === 'active' && Date.now() <= s.deadline ? { answers: { ...s.answers, [key]: value } } : s)),
       toggleFlag: (no) => set((s) => ({ flags: s.flags.includes(no) ? s.flags.filter((n) => n !== no) : [...s.flags, no] })),
-      addViolation: (reason) => set((s) => ({ violations: [...s.violations, { at: Date.now(), reason }] })),
+      block: (reason) => set((s) => (s.status === 'active'
+        ? { status: 'finished', blocked: reason, violations: [...s.violations, { at: Date.now(), reason }] }
+        : s)),
       setScratch: (scratch) => set({ scratch }),
     }),
     { name: 'exam-attempt' },

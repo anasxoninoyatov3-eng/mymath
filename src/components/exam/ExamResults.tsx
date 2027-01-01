@@ -4,13 +4,19 @@ import { report } from '@/lib/scoring';
 import { useExamStore } from '@/store/examStore';
 
 export function ExamResults() {
-  const { answers, violations, reset } = useExamStore();
+  const { answers, violations, blocked, reset } = useExamStore();
   const r = report(answers);
   const blank = r.items.filter((i) => !i.answered).length;
   const wrong = r.items.length - r.raw;
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
+      {blocked && (
+        <div className="mb-6 border border-bad bg-bad/15 p-4" role="alert">
+          <p className="flex items-center gap-2 font-bold text-bad"><ShieldAlert size={18} /> Imtihon bloklandi</p>
+          <p className="mt-1 text-sm">{blocked}. Javoblar shu holatida yopildi.</p>
+        </div>
+      )}
       <div className="sheet grid gap-px bg-rule sm:grid-cols-3">
         {[
           { label: 'Taxminiy Rasch ball', value: r.score.toFixed(1), tone: 'text-amber' },

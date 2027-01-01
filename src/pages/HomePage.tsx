@@ -34,7 +34,7 @@ export function HomePage() {
           <p className="mt-5 max-w-md text-muted">45 topshiriqlik sinov imtihoni, har bir qadamni tekshiradigan AI ustozlar va jonli chizma taxtasi.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/practice" className="btn btn-amber !px-5 !py-3"><PenTool size={17} /> Live AI Amaliyot <ArrowUpRight size={16} /></Link>
-            <Link to="/exam" className="btn !px-5 !py-3"><Timer size={17} /> Milliy Sertifikat Demo Imtihon</Link>
+            <Link to="/exam" className="btn !px-5 !py-3"><Timer size={17} /> Milliy Sertifikat imtihoni</Link>
           </div>
         </div>
 

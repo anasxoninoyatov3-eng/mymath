@@ -31,22 +31,27 @@ function Timer({ deadline, onExpire }: { deadline: number; onExpire: () => void 
   );
 }
 
-/** Focus-integrity guard: runs only while an attempt is active. */
+/** Focus-integrity guard: leaving the exam in any way locks the attempt. */
 function useProctor(active: boolean) {
   const [warning, setWarning] = useState('');
   const [fullscreen, setFullscreen] = useState(!!document.fullscreenElement);
 
+  // Mounting onto a running attempt means the page was reloaded or left.
+  useEffect(() => { useExamStore.getState().block('Imtihon sahifasidan chiqildi yoki sahifa yangilandi'); }, []);
+
   useEffect(() => {
     if (!active) return;
-    let away = false;
-    const flag = (reason: string) => { useExamStore.getState().addViolation(reason); setWarning(reason); };
-    const leave = (reason: string) => { if (!away) { away = true; flag(reason); } };
-    const back = () => { if (!document.hidden) away = false; };
-    const onVisibility = () => (document.hidden ? leave("Boshqa oyna yoki yorliqqa o'tildi") : back());
-    const onBlur = () => leave('Imtihon oynasi fokusdan chiqdi');
+    const lock = (reason: string) => useExamStore.getState().block(reason);
+    let pending = 0;
+    const onVisibility = () => { if (document.hidden) lock("Boshqa oyna yoki yorliqqa o'tildi"); };
+    // a moment's grace: browser pop-ups can take the focus and give it straight back
+    const onBlur = () => {
+      clearTimeout(pending);
+      pending = window.setTimeout(() => { if (!document.hasFocus()) lock('Imtihon oynasi fokusdan chiqdi'); }, 1000);
+    };
     const onFullscreen = () => {
       setFullscreen(!!document.fullscreenElement);
-      if (!document.fullscreenElement && useExamStore.getState().status === 'active') flag("To'liq ekran rejimidan chiqildi");
+      if (!document.fullscreenElement) lock("To'liq ekran rejimidan chiqildi");
     };
     const block = (e: Event) => { e.preventDefault(); setWarning('Nusxalash, joylash va o\'ng tugma taqiqlangan'); };
     const keys = (e: KeyboardEvent) => {
@@ -59,15 +64,14 @@ function useProctor(active: boolean) {
     document.addEventListener('visibilitychange', onVisibility);
     document.addEventListener('fullscreenchange', onFullscreen);
     window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', back);
     window.addEventListener('keydown', keys);
     window.addEventListener('beforeunload', unload);
     blocked.forEach((t) => document.addEventListener(t, block));
     return () => {
+      clearTimeout(pending);
       document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('fullscreenchange', onFullscreen);
       window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', back);
       window.removeEventListener('keydown', keys);
       window.removeEventListener('beforeunload', unload);
       blocked.forEach((t) => document.removeEventListener(t, block));
@@ -82,7 +86,7 @@ function Lobby() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="sheet p-6 sm:p-8">
-        <p className="label">Demo imtihon</p>
+        <p className="label">Imtihon rejimi</p>
         <h1 className="mt-2 text-3xl font-extrabold">Milliy Sertifikat: Matematika</h1>
         <dl className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
           {[['1-qism', '1-35: test (A, B, C, D)'], ['2-qism', '36-45: ochiq, a va b'], ['Vaqt', `${EXAM_MINUTES} daqiqa`]].map(([k, v]) => (
@@ -91,7 +95,7 @@ function Lobby() {
         </dl>
         <ul className="mt-6 space-y-2 text-sm text-muted">
           <li>Boshlaganingizda to'liq ekran rejimi yoqiladi.</li>
-          <li>Boshqa oynaga o'tish va to'liq ekrandan chiqish qayd etiladi.</li>
+          <li className="text-bad">Boshqa oynaga o'tsangiz, to'liq ekrandan chiqsangiz yoki sahifani yangilasangiz, imtihon bloklanadi.</li>
           <li>Nusxalash, joylash va o'ng tugma o'chiriladi.</li>
           <li>Kalkulyator, qoralama va matematik klaviatura mavjud.</li>
         </ul>
@@ -120,6 +124,10 @@ export function ExamFullscreenEngine() {
   }, [finish]);
 
   useEffect(() => { main.current?.scrollTo(0, 0); }, [current]);
+  // a locked attempt ends on its own, so leave full screen here too
+  useEffect(() => {
+    if (status === 'finished' && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }, [status]);
 
   if (status === 'idle') return <Lobby />;
   if (status === 'finished') return <ExamResults />;
