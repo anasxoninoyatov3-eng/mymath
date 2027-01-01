@@ -12,8 +12,8 @@ export const config = { maxDuration: 60 };
 const list = (value: string) => value.split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
 
 const GEMINI_KEYS = list(process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || '');
-const TTS_MODELS = list(process.env.GEMINI_TTS_MODELS || 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-2.5-flash-preview-tts');
-const STT_MODELS = list(process.env.GEMINI_STT_MODELS || 'gemini-flash-latest,gemini-3.5-flash-lite,gemini-2.5-flash');
+const TTS_MODELS = list(process.env.GEMINI_TTS_MODELS || 'gemini-3.8-flash-lite-tts,gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts');
+const STT_MODELS = list(process.env.GEMINI_STT_MODELS || 'gemini-3.5-flash-lite,gemini-flash-latest,gemini-2.5-flash');
 const GEMINI_VOICE = process.env.GEMINI_VOICE || 'Sulafat';
 const ELEVEN_KEY = process.env.ELEVENLABS_API_KEY;
 const ELEVEN_VOICE = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
@@ -23,7 +23,7 @@ const UZ_URL = process.env.UZBEKVOICE_STT_URL || 'https://uzbekvoice.ai/api/v1/s
 /** Tries every model with every key and returns the first inline result. */
 async function gemini(models: string[], body: unknown): Promise<any> {
   let last = 'Gemini key is not configured';
-  for (const model of models) {
+  for (const model of [...models]) {
     for (const key of GEMINI_KEYS) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -34,7 +34,11 @@ async function gemini(models: string[], body: unknown): Promise<any> {
         });
         const data: any = await res.json();
         const part = data?.candidates?.[0]?.content?.parts?.[0];
-        if (res.ok && part) return part;
+        if (res.ok && part) {
+          // ask the model that worked first next time
+          models.unshift(...models.splice(models.indexOf(model), 1));
+          return part;
+        }
         last = `${model} ${res.status}`;
       } catch (error) {
         last = `${model} ${String(error)}`;

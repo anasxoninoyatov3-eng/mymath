@@ -61,43 +61,72 @@ const speakable = (t: string) =>
     .replace(/[$\\{}]/g, ' ')
     .replace(/=/g, ' teng ');
 
+/** Sentences, with very short ones joined to their neighbour. */
+export const sentences = (text: string): string[] =>
+  text.split(/(?<=[.!?])\s+/).reduce<string[]>((out, s) => {
+    if (out.length && out[out.length - 1].length < 25) out[out.length - 1] += ` ${s}`;
+    else out.push(s);
+    return out;
+  }, []);
+
+const synthesize = (text: string): Promise<ArrayBuffer | null> =>
+  fetch('/api/voice', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode: 'tts', text }),
+    signal: AbortSignal.timeout(25000),
+  })
+    .then((res) => (res.ok ? res.arrayBuffer() : null))
+    .catch((e) => { console.warn('Server TTS failed', e); return null; });
+
+/** Plays one clip through the level meter; resolves when it ends or is stopped. */
+async function play(data: ArrayBuffer, mine: number): Promise<void> {
+  const ctx = unlockAudio();
+  const buffer = await ctx.decodeAudioData(data);
+  if (mine !== turn) return;
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 512;
+  analyser.connect(ctx.destination);
+  source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(analyser);
+  await new Promise<void>((resolve) => {
+    source!.onended = () => resolve();
+    source!.start();
+  });
+}
+
 export async function speak(text: string, caps: VoiceCaps, onEnd: () => void): Promise<void> {
   stopSpeaking();
   const mine = turn;
   const done = () => { if (mine === turn) { analyser = null; onEnd(); } };
-  const clean = speakable(text).slice(0, 600);
+  let parts = sentences(speakable(text).slice(0, 600));
 
   if (caps.tts) {
-    try {
-      const res = await fetch('/api/voice', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'tts', text: clean }),
-        signal: AbortSignal.timeout(25000),
-      });
-      if (res.ok) {
-        const ctx = unlockAudio();
-        const buffer = await ctx.decodeAudioData(await res.arrayBuffer());
-        if (mine !== turn) return;
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 512;
-        analyser.connect(ctx.destination);
-        source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(analyser);
-        source.onended = done;
-        source.start();
-        return;
+    // all sentences are voiced at once, so the first one starts without waiting for the rest
+    const clips = parts.map(synthesize);
+    let spoken = 0;
+    for (const clip of clips) {
+      const data = await clip;
+      if (mine !== turn) return;
+      if (!data) break;
+      try {
+        await play(data, mine);
+      } catch (e) {
+        console.warn('Audio playback failed', e);
+        break;
       }
-    } catch (e) {
-      console.warn('Server TTS failed', e);
+      if (mine !== turn) return;
+      spoken++;
     }
+    parts = parts.slice(spoken);
+    if (!parts.length) return done();
   }
   if (mine !== turn) return;
 
   const synth = window.speechSynthesis;
   if (!synth) return done();
-  const u = new SpeechSynthesisUtterance(clean);
+  const u = new SpeechSynthesisUtterance(parts.join(' '));
   const voices = synth.getVoices();
   // Uzbek voices are rare; Turkish is the closest widely installed Latin-script fallback
   const voice = voices.find((v) => v.lang.startsWith('uz')) ?? voices.find((v) => v.lang.startsWith('tr'));

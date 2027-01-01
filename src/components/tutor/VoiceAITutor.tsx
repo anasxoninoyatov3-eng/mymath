@@ -149,7 +149,7 @@ export function VoiceAITutor(context: TutorContext) {
       const now = Date.now();
       floor = Math.min(floor * 1.02 + 0.001, level); // follows the room's background noise
       if (level > Math.max(0.08, floor * 3)) { spoke = true; lastSound = now; }
-      const pause = spoke && now - lastSound > 1200;
+      const pause = spoke && now - lastSound > 800;
       if ((pause || (!spoke && now - began > 8000) || now - began > 20000) && recorder.state === 'recording') recorder.stop();
     }, 60);
     recorder.ondataavailable = (e) => chunks.push(e.data);
