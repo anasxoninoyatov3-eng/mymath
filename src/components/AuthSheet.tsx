@@ -47,17 +47,46 @@ const GoogleLogo = () => (
   </svg>
 );
 
-/** Shown only when the server has a bot token; the bot answers /start with a sign-in link. */
+const TELEGRAM_CLIENT_ID = '9244002283';
+
+/** Telegram's own sign-in library binds to the .tg-auth-button on the page when it loads. */
 export function TelegramButton() {
-  const [bot, setBot] = useState('');
+  const syncGoogleUser = useUserStore((s) => s.syncGoogleUser);
+  const [error, setError] = useState('');
+
   useEffect(() => {
-    fetch('/api/telegram').then((r) => r.json()).then((d) => setBot(d.bot ?? '')).catch(() => {});
-  }, []);
-  if (!bot) return null;
+    const page = window as any;
+    page.onTelegramAuth = async (data: { id_token?: string; error?: string }) => {
+      if (!data?.id_token) return setError("Telegram bilan kirib bo'lmadi. Qayta urinib ko'ring.");
+      try {
+        const res = await fetch('/api/telegram', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: data.id_token }) });
+        const user = await res.json();
+        if (!res.ok) throw new Error(user.error);
+        syncGoogleUser({ sub: `tg${user.id}`, email: `tg${user.id}@telegram.user`, name: user.name, picture: user.picture });
+      } catch (e) {
+        setError((e as Error).message);
+      }
+    };
+    // loaded afresh each time, so it finds the button of this screen
+    delete page.Telegram;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://oauth.telegram.org/js/telegram-login.js?6';
+    script.dataset.clientId = TELEGRAM_CLIENT_ID;
+    script.dataset.onauth = 'onTelegramAuth(data)';
+    script.dataset.requestAccess = 'write';
+    script.onerror = () => setError('Telegram yuklanmadi. Internetni tekshiring.');
+    document.body.appendChild(script);
+    return () => { script.remove(); delete page.onTelegramAuth; };
+  }, [syncGoogleUser]);
+
   return (
-    <a className="btn w-full !py-3" href={`https://t.me/${bot}?start=login`} target="_blank" rel="noreferrer">
-      <Send size={17} className="text-brand" /> Telegram orqali kirish
-    </a>
+    <>
+      <button type="button" className="tg-auth-button btn w-full !py-3">
+        <Send size={17} className="text-brand" /> Telegram orqali kirish
+      </button>
+      {error && <p className="text-sm text-bad" role="alert">{error}</p>}
+    </>
   );
 }
 
