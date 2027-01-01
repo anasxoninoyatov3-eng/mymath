@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { LayoutGrid, PenTool, Timer, BookOpen, Trophy, User, Shield, LogIn, LogOut, Compass } from 'lucide-react';
+import { googleLogout } from '@react-oauth/google';
 import { useUserStore } from '@/userStore';
 
 export function AppShell() {
@@ -32,7 +33,7 @@ export function AppShell() {
             ))}
           </nav>
           {isAuthenticated ? (
-            <button className="btn !py-1.5" onClick={logout} aria-label="Hisobdan chiqish"><LogOut size={15} /></button>
+            <button className="btn !py-1.5" onClick={() => { googleLogout(); logout(); }} aria-label="Hisobdan chiqish"><LogOut size={15} /></button>
           ) : (
             <Link to="/login" className="btn !py-1.5"><LogIn size={15} /> Kirish</Link>
           )}

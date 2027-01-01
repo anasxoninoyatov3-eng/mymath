@@ -3,18 +3,18 @@ import { motion } from 'framer-motion';
 import { Card } from '@/Card';
 import { Button } from '@/Button';
 import { Input } from '@/Input';
-import { User, Mail, GraduationCap, Trophy, TrendingUp, Edit2, Save } from 'lucide-react';
+import { User, Mail, GraduationCap, Trophy, TrendingUp, Edit2, Save, CheckCircle2, XCircle } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 import { KnowledgeLevel } from '@/types';
 
-const LEVELS: KnowledgeLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const LEVELS: KnowledgeLevel[] = ['1-sinf', '2-sinf', '3-sinf', '4-sinf', '5-sinf', '6-sinf', '7-sinf', '8-sinf', '9-sinf', '10-sinf', '11-sinf'];
 
 export const ProfilePage = () => {
-  const { user, updateProfile } = useUserStore();
+  const { user, updateProfile, sendVerificationCode } = useUserStore();
   const [isEditing, setIsEditing] = useState(false);
   const [editFirstName, setEditFirstName] = useState(user?.firstName || '');
   const [editLastName, setEditLastName] = useState(user?.lastName || '');
-  const [editLevel, setEditLevel] = useState<KnowledgeLevel>(user?.currentLevel || 'A1');
+  const [editLevel, setEditLevel] = useState<KnowledgeLevel>(user?.currentLevel || '5-sinf');
 
   if (!user) {
     return (
@@ -123,17 +123,41 @@ export const ProfilePage = () => {
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block">
                       Elektron pochta
                     </label>
-                    <div className="text-base font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2.5 overflow-hidden">
-                      <div className="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center shrink-0">
-                        <Mail className="h-4 w-4 text-indigo-500" />
+                    <div className="space-y-2">
+                      <div className="text-base font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2.5 overflow-hidden">
+                        <div className="h-8 w-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+                          <Mail className="h-4 w-4 text-indigo-600" />
+                        </div>
+                        <span className="truncate">{user.email}</span>
                       </div>
-                      <span className="truncate">{user.email}</span>
+                      <div className="flex items-center gap-2">
+                        {user.isEmailVerified ? (
+                          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
+                            <CheckCircle2 className="h-4 w-4" />
+                            Tasdiqlangan
+                          </div>
+                        ) : (
+                          <>
+                            <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 text-sm font-bold">
+                              <XCircle className="h-4 w-4" />
+                              Tasdiqlanmagan
+                            </div>
+                            <Button
+                              variant="ghost"
+                              className="h-7 px-2 text-xs text-indigo-600"
+                              onClick={() => sendVerificationCode(user.email)}
+                            >
+                              Kod yuborish
+                            </Button>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block">
-                      Bilim darajasi
+                      Sinf
                     </label>
                     {isEditing ? (
                       <div className="relative">
@@ -150,12 +174,12 @@ export const ProfilePage = () => {
                       </div>
                     ) : (
                       <div className="flex items-center gap-3">
-                         <div className="h-8 w-8 rounded-lg bg-raised dark:bg-emerald-900/20 flex items-center justify-center shrink-0">
-                            <GraduationCap className="h-4 w-4 text-emerald-500" />
-                         </div>
-                         <div className="px-3 py-1 bg-raised dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm font-black tracking-wider">
-                            {user.currentLevel}
-                         </div>
+                        <div className="h-8 w-8 rounded-lg bg-raised dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+                          <GraduationCap className="h-4 w-4 text-emerald-600" />
+                        </div>
+                        <div className="px-3 py-1 bg-raised dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm font-black tracking-wider">
+                          {user.currentLevel}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -229,7 +253,7 @@ export const ProfilePage = () => {
                       {progress.topic}
                     </div>
                     <div className="text-xs text-slate-400 mt-1">
-                      Daraja {progress.level} • {progress.attempts} urinish
+                      {progress.level} • {progress.attempts} urinish
                     </div>
                   </div>
                   <div className="flex items-center gap-4 ml-4">
@@ -240,11 +264,10 @@ export const ProfilePage = () => {
                         </div>
                       </div>
                     )}
-                    <div className={`px-3 py-1 rounded-full text-xs font-bold ${
-                      progress.mastered 
-                        ? 'bg-raised text-emerald-600 border border-rule' 
+                    <div className={`px-3 py-1 rounded-full text-xs font-bold ${progress.mastered
+                        ? 'bg-raised text-emerald-600 border border-rule'
                         : 'bg-raised text-amber-600 border border-rule'
-                    }`}>
+                      }`}>
                       {progress.mastered ? "O'zlashtirilgan" : "Jarayonda"}
                     </div>
                   </div>

@@ -147,7 +147,7 @@ export const CoursesPage = () => {
   const active = curriculum.find((c) => c.level === activeLevel)!;
 
   const handleStartLesson = (level: string, topic: string) => {
-    navigate(`/ai-tutor?level=${level}&topic=${encodeURIComponent(topic)}&auto=1`);
+    navigate(`/practice?level=${level}&topic=${encodeURIComponent(topic)}&auto=1`);
   };
 
   return (
