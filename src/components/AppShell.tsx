@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { LayoutGrid, PenTool, Timer, BookOpen, Trophy, User, Shield, LogIn, LogOut } from 'lucide-react';
+import { LayoutGrid, PenTool, Timer, BookOpen, Trophy, User, Shield, LogIn, LogOut, Users } from 'lucide-react';
 import { googleLogout } from '@react-oauth/google';
 import { useUserStore } from '@/userStore';
 import { LogoMark } from '@/components/Logo';
@@ -7,7 +7,7 @@ import { LogoMark } from '@/components/Logo';
 export function AppShell() {
   const { user, isAuthenticated, logout } = useUserStore();
   const links = [
-    ...(isAuthenticated ? [{ to: '/dashboard', label: 'O‘rganish', icon: LayoutGrid }] : []),
+    ...(isAuthenticated ? [{ to: '/dashboard', label: 'O‘rganish', icon: LayoutGrid }, { to: '/group', label: 'Guruhim', icon: Users }] : []),
     { to: '/practice', label: 'Amaliyot', icon: PenTool },
     { to: '/exam', label: 'Imtihon', icon: Timer },
     ...(isAuthenticated ? [

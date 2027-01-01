@@ -116,6 +116,19 @@ export function apiPlugin(): Plugin {
           return;
         }
 
+        if (url === '/api/group') {
+          try {
+            await runHandler(server, '/api/group.ts', req, res);
+          } catch (err) {
+            console.error('group error:', err);
+            if (!res.headersSent) {
+              res.statusCode = 500;
+              res.end();
+            }
+          }
+          return;
+        }
+
         if (url === '/api/telegram') {
           try {
             await runHandler(server, '/api/telegram.ts', req, res);

@@ -10,6 +10,7 @@ const ExamPage = lazy(() => import('@/components/exam/ExamFullscreenEngine').the
 const LoginPage = lazy(() => import('@/Login').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('@/Register').then((m) => ({ default: m.RegisterPage })));
 const DashboardPage = lazy(() => import('@/Dashboard').then((m) => ({ default: m.DashboardPage })));
+const GroupPage = lazy(() => import('@/Group').then((m) => ({ default: m.GroupPage })));
 const LevelPage = lazy(() => import('@/Level').then((m) => ({ default: m.LevelPage })));
 const CoursesPage = lazy(() => import('@/Courses').then((m) => ({ default: m.CoursesPage })));
 const LeaderboardPage = lazy(() => import('@/Leaderboard').then((m) => ({ default: m.LeaderboardPage })));
@@ -31,6 +32,7 @@ export const App = () => {
             <Route path="/ai-tutor" element={<Navigate to="/practice" replace />} />
             <Route element={<RequireAuth />}>
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/group" element={<GroupPage />} />
               <Route path="/level" element={<LevelPage />} />
               <Route path="/courses" element={<CoursesPage />} />
               <Route path="/profile" element={<ProfilePage />} />
