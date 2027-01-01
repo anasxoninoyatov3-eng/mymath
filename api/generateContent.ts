@@ -1,10 +1,27 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { parseJsonLoose } from '../src/utils/aiParser';
 
-const GEMINI_KEY = process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+// One key, or several separated by commas: the next one is tried when a call fails.
+const GEMINI_KEYS = (process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || '')
+  .split(',').map((k) => k.trim()).filter(Boolean);
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 const GROQ_KEY = process.env.GROQ_API_KEY;
 
-const genAI = new GoogleGenerativeAI(GEMINI_KEY || '');
+async function callGemini(prompt: string, json = false): Promise<string> {
+  let lastError: unknown = new Error('Gemini key is not configured');
+  for (const key of GEMINI_KEYS) {
+    try {
+      const model = new GoogleGenerativeAI(key).getGenerativeModel({
+        model: GEMINI_MODEL,
+        ...(json ? { generationConfig: { responseMimeType: 'application/json' } } : {}),
+      });
+      return (await model.generateContent(prompt)).response.text();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
 
 async function callPollinations(systemInstruction: string, userPrompt: string) {
   const resp = await fetch('https://text.pollinations.ai/openai', {
@@ -57,18 +74,9 @@ export default async function handler(req: any, res: any) {
   const { systemInstruction, userPrompt } = req.body;
 
   try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
-    });
-
-    const result = await model.generateContent({
-      contents: [
-        { role: 'user', parts: [{ text: (systemInstruction ? systemInstruction + "\n\n" : "") + userPrompt }] }
-      ]
-    });
-
+    const text = await callGemini((systemInstruction ? systemInstruction + "\n\n" : "") + userPrompt);
     const responseData = {
-      candidates: [{ content: { parts: [{ text: result.response.text() }] } }]
+      candidates: [{ content: { parts: [{ text }] } }]
     };
 
     res.status(200).json(responseData);
@@ -89,7 +97,7 @@ export default async function handler(req: any, res: any) {
           mainError: error.message,
           fallbackError: fallbackError.message,
           env: {
-            hasGemini: !!GEMINI_KEY,
+            hasGemini: GEMINI_KEYS.length > 0,
             hasGroq: !!GROQ_KEY
           }
         }

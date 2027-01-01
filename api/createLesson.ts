@@ -1,10 +1,27 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { parseJsonLoose } from '../src/utils/aiParser';
 
-const GEMINI_KEY = process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+// One key, or several separated by commas: the next one is tried when a call fails.
+const GEMINI_KEYS = (process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || '')
+  .split(',').map((k) => k.trim()).filter(Boolean);
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 const GROQ_KEY = process.env.GROQ_API_KEY;
 
-const genAI = new GoogleGenerativeAI(GEMINI_KEY || '');
+async function callGemini(prompt: string, json = false): Promise<string> {
+  let lastError: unknown = new Error('Gemini key is not configured');
+  for (const key of GEMINI_KEYS) {
+    try {
+      const model = new GoogleGenerativeAI(key).getGenerativeModel({
+        model: GEMINI_MODEL,
+        ...(json ? { generationConfig: { responseMimeType: 'application/json' } } : {}),
+      });
+      return (await model.generateContent(prompt)).response.text();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
 
 async function callPollinations(systemInstruction: string, userPrompt: string) {
   const resp = await fetch('https://text.pollinations.ai/openai', {
@@ -88,16 +105,7 @@ The JSON must follow this shape exactly:
   const userPrompt = `Topic: "${topic}", Level: "${level}", Goal: "${goal}", Support Language: "${langName}"`;
 
   try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
-      generationConfig: { responseMimeType: 'application/json' }
-    });
-
-    const result = await model.generateContent({
-      contents: [{ role: 'user', parts: [{ text: systemInstruction + "\n\n" + userPrompt }] }]
-    });
-
-    const text = result.response.text();
+    const text = await callGemini(systemInstruction + "\n\n" + userPrompt, true);
     const lesson = parseJsonLoose(text);
     if (!lesson) {
       console.error('Gemini returned invalid JSON:', text);
@@ -126,7 +134,7 @@ The JSON must follow this shape exactly:
           mainError: error.message,
           fallbackError: fallbackError.message,
           env: {
-            hasGemini: !!GEMINI_KEY,
+            hasGemini: GEMINI_KEYS.length > 0,
             hasGroq: !!GROQ_KEY
           }
         }
