@@ -4,7 +4,7 @@ import { compile } from '@/lib/expr';
 import type { GraphSpec } from '@/data/practiceProblems';
 
 // the data names colours by role: main curve, highlight, extra
-const COLORS = { amber: '#2563eb', cyan: '#f97316', ivory: '#10b981' };
+const COLORS = { amber: '#c02a22', cyan: '#d48f00', ivory: '#0d9488' };
 type View = GraphSpec['view'];
 
 const niceStep = (span: number) => {
@@ -141,43 +141,43 @@ export function FunctionPlot({ graph, resetKey = '', height = 420 }: Props) {
         onPointerLeave={() => setCursor(null)}
         onWheel={(e) => zoom(e.deltaY > 0 ? 1.08 : 0.92)}
       >
-        <g stroke="#eef2f7">
+        <g stroke="#f1e7cf">
           {ticks(left, right).map((v) => <line key={v} x1={sx(v)} x2={sx(v)} y1={0} y2={height} />)}
           {ticks(bottom, top).map((v) => <line key={v} y1={sy(v)} y2={sy(v)} x1={0} x2={width} />)}
         </g>
-        <g stroke="#94a3b8">
+        <g stroke="#948b83">
           <line x1={0} x2={width} y1={sy(0)} y2={sy(0)} />
           <line y1={0} y2={height} x1={sx(0)} x2={sx(0)} />
         </g>
-        <g fill="#64748b" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        <g fill="#6a6468" fontSize="10" fontFamily="JetBrains Mono, monospace">
           {ticks(left, right).filter((v) => v !== 0).map((v) => <text key={v} x={sx(v) + 3} y={sy(0) + 12}>{v}</text>)}
           {ticks(bottom, top).filter((v) => v !== 0).map((v) => <text key={v} x={sx(0) + 5} y={sy(v) - 3}>{v}</text>)}
         </g>
 
-        {graph.shade && <path d={shadePath()} fill="#10b981" fillOpacity={0.18} stroke="#10b981" />}
+        {graph.shade && <path d={shadePath()} fill="#0d9488" fillOpacity={0.18} stroke="#0d9488" />}
         {curves.map((c) => <path key={c.expr} d={path(c.f)} fill="none" stroke={COLORS[c.color ?? 'amber']} strokeWidth={2} />)}
 
         {polygon && measures && (
           <g>
-            <polygon points={polygon.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="#2563eb12" stroke="#2563eb" strokeWidth={2} />
+            <polygon points={polygon.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="#c02a2212" stroke="#c02a22" strokeWidth={2} />
             {measures.sides.map((s, i) => (
-              <text key={i} x={sx(s.mx)} y={sy(s.my)} fill="#0f172a" fontSize="12" fontFamily="JetBrains Mono, monospace" textAnchor="middle" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
+              <text key={i} x={sx(s.mx)} y={sy(s.my)} fill="#151b33" fontSize="12" fontFamily="JetBrains Mono, monospace" textAnchor="middle" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
                 {Number(s.len.toFixed(2))}
               </text>
             ))}
-            {polygon.map(([x, y], i) => <circle key={i} cx={sx(x)} cy={sy(y)} r={6} fill="#ffffff" stroke="#f97316" strokeWidth={2} />)}
+            {polygon.map(([x, y], i) => <circle key={i} cx={sx(x)} cy={sy(y)} r={6} fill="#ffffff" stroke="#d48f00" strokeWidth={2} />)}
           </g>
         )}
 
         {graph.points?.map((p) => (
           <g key={`${p.x},${p.y}`}>
-            <circle cx={sx(p.x)} cy={sy(p.y)} r={4.5} fill="#f97316" />
-            <text x={sx(p.x) + 7} y={sy(p.y) - 7} fill="#f97316" fontSize="12" fontFamily="JetBrains Mono, monospace">{p.label}</text>
+            <circle cx={sx(p.x)} cy={sy(p.y)} r={4.5} fill="#d48f00" />
+            <text x={sx(p.x) + 7} y={sy(p.y) - 7} fill="#d48f00" fontSize="12" fontFamily="JetBrains Mono, monospace">{p.label}</text>
           </g>
         ))}
 
         {strokes.map((s, i) => (
-          <polyline key={i} points={s.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="none" stroke="#0f172a" strokeWidth={1.8} strokeLinecap="round" />
+          <polyline key={i} points={s.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="none" stroke="#151b33" strokeWidth={1.8} strokeLinecap="round" />
         ))}
       </svg>
 

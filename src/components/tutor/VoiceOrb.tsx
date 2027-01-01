@@ -4,10 +4,10 @@ import { loudness, speechLevel } from '@/lib/voice';
 export type VoiceMode = 'idle' | 'listening' | 'thinking' | 'speaking';
 
 const RGB: Record<VoiceMode, [string, string]> = {
-  idle: ['147,197,253', '110,231,183'],
-  listening: ['16,185,129', '52,211,153'],
-  thinking: ['249,115,22', '251,191,36'],
-  speaking: ['37,99,235', '96,165,250'],
+  idle: ['245,173,20', '255,215,106'],
+  listening: ['13,148,136', '45,212,191'],
+  thinking: ['74,63,196', '129,140,248'],
+  speaking: ['192,42,34', '238,143,125'],
 };
 const SIZE = 440;
 

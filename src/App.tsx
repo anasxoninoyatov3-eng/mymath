@@ -21,8 +21,8 @@ export const App = () => {
     <BrowserRouter>
       <Suspense fallback={<div className="grid h-screen place-items-center"><Loader2 className="animate-spin text-brand" /></div>}>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route element={<AppShell />}>
-            <Route path="/" element={<HomePage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/exam" element={<ExamPage />} />
             <Route path="/login" element={<LoginPage />} />

@@ -273,7 +273,7 @@ export function VoiceAITutor(context: TutorContext) {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-3xl bg-gradient-to-b from-brand-soft to-surface p-3 text-center">
+      <div className="rounded-3xl bg-gradient-to-b from-spark-soft to-surface p-3 text-center">
         <button type="button" onClick={interrupt} className="block w-full" aria-label={mode === 'speaking' ? "Ustozni to'xtatib, gapirish" : 'Ustoz'}>
           <VoiceOrb mode={mode} mic={mic} />
         </button>

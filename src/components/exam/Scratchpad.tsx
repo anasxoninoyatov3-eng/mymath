@@ -26,7 +26,7 @@ export function Scratchpad({ onClose }: { onClose: () => void }) {
     const ctx = canvas.current!.getContext('2d')!;
     const next = at(e);
     ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
-    ctx.strokeStyle = '#0f172a';
+    ctx.strokeStyle = '#151b33';
     ctx.lineWidth = erase ? 36 : 2.5;
     ctx.lineCap = 'round';
     ctx.beginPath();

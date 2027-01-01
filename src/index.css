@@ -4,52 +4,52 @@
 /* Older pages carry dark: variants; the class is never set, so they stay light. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* MyMath: bright, airy, high contrast */
+/* MyMath: cream paper, navy ink, one warm red and gold, toy-like shapes */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Rubik', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-weight-black: 800;
 
-  --color-canvas: #f8fafc;
+  --color-canvas: #f7ead1;
   --color-surface: #ffffff;
-  --color-tint: #f1f5f9;
-  --color-line: #e2e8f0;
-  --color-fg: #0f172a;
-  --color-muted: #475569;
-  --color-brand: #2563eb;
-  --color-brand-dark: #1d4ed8;
-  --color-brand-soft: #eff6ff;
-  --color-mint: #10b981;
-  --color-mint-soft: #ecfdf5;
-  --color-good: #047857;
-  --color-spark: #f97316;
-  --color-spark-soft: #fff7ed;
-  --color-bad: #dc2626;
-  --color-bad-soft: #fef2f2;
+  --color-tint: #f4ead4;
+  --color-line: #eaddc0;
+  --color-fg: #151b33;
+  --color-muted: #6a6468;
+  --color-brand: #c02a22;
+  --color-brand-dark: #a1241e;
+  --color-brand-soft: #fdf0ec;
+  --color-mint: #14b8a6;
+  --color-mint-soft: #d5f5f0;
+  --color-good: #0f766e;
+  --color-spark: #b87900;
+  --color-spark-soft: #fff3d1;
+  --color-gold: #ffc23d;
+  --color-bad: #d62c45;
+  --color-bad-soft: #ffe1e5;
 
   /* the older pages use indigo for their accent */
-  --color-indigo-50: #eff6ff;
-  --color-indigo-100: #dbeafe;
-  --color-indigo-200: #bfdbfe;
-  --color-indigo-400: #60a5fa;
-  --color-indigo-500: #3b82f6;
-  --color-indigo-600: #2563eb;
-  --color-indigo-700: #1d4ed8;
-  --color-indigo-900: #1e3a8a;
+  --color-indigo-50: #fdf0ec;
+  --color-indigo-100: #fbdcd3;
+  --color-indigo-500: #d8382f;
+  --color-indigo-600: #c02a22;
+  --color-indigo-700: #a1241e;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 20px 40px -15px rgb(15 23 42 / 0.06);
-  --shadow-float: 0 24px 60px -20px rgb(15 23 42 / 0.18);
+  --shadow-card: 0 14px 34px -20px rgb(21 27 51 / 0.3);
+  --shadow-float: 0 22px 44px -18px rgb(21 27 51 / 0.38);
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --background: #f8fafc;
-    --foreground: #0f172a;
+    --background: #f7ead1;
+    --foreground: #151b33;
     --surface: #ffffff;
-    --surface-hover: #f1f5f9;
-    --border: #e2e8f0;
-    --primary: #2563eb;
-    --accent: #10b981;
+    --surface-hover: #f4ead4;
+    --border: #eaddc0;
+    --primary: #c02a22;
+    --accent: #ffc23d;
   }
   body {
     background: var(--color-canvas);
@@ -57,7 +57,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { letter-spacing: -0.03em; }
+  h1, h2, h3 { letter-spacing: -0.01em; text-wrap: balance; }
+  /* big headings speak in the wide italic display face */
+  h1, h2 { font-family: var(--font-display); font-style: italic; letter-spacing: -0.02em; }
+  ::selection { background: #ffd76a; color: #151b33; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
@@ -67,24 +70,35 @@
 }
 
 @layer components {
-  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1.25rem; box-shadow: var(--shadow-card); }
-  .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; color: var(--color-muted); }
+  .card { background: var(--color-surface); border: 1px solid rgb(234 221 192 / 0.8); border-radius: 1.5rem; box-shadow: var(--shadow-card); }
+  .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; color: var(--color-muted); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    border: 1px solid var(--color-line); border-radius: 0.75rem; padding: 0.55rem 0.95rem;
+    border: 1px solid var(--color-line); border-radius: 999px; padding: 0.6rem 1.1rem;
     font-size: 0.875rem; font-weight: 700; color: var(--color-fg); background: var(--color-surface);
     transition: transform .15s, box-shadow .15s, border-color .15s, background-color .15s;
   }
-  .btn:hover:not(:disabled) { border-color: #cbd5e1; background: var(--color-canvas); transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgb(15 23 42 / 0.25); }
-  .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+  .btn:hover:not(:disabled) { border-color: #d6c5a2; transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgb(21 27 51 / 0.4); }
+  .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
   .btn:disabled { opacity: 0.45; }
-  .btn-primary { background: var(--color-brand); border-color: var(--color-brand); color: #fff; box-shadow: 0 10px 22px -12px rgb(37 99 235 / 0.8); }
-  .btn-primary:hover:not(:disabled) { background: var(--color-brand-dark); border-color: var(--color-brand-dark); box-shadow: 0 14px 26px -12px rgb(37 99 235 / 0.8); }
+  /* the main action is a chunky key that presses down */
+  .btn-primary { background: var(--color-brand); border-color: var(--color-brand); color: #fff; box-shadow: 0 4px 0 #7f1d19; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-brand-dark); border-color: var(--color-brand-dark); box-shadow: 0 6px 0 #7f1d19; }
+  .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 #7f1d19; transform: translateY(3px); }
   .field {
-    width: 100%; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 0.75rem;
-    color: var(--color-fg); padding: 0.6rem 0.85rem; font-size: 0.9rem;
+    width: 100%; background: #fbf5e8; border: 1px solid var(--color-line); border-radius: 0.9rem;
+    color: var(--color-fg); padding: 0.65rem 0.9rem; font-size: 0.9rem;
   }
-  .field:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15); outline: none; }
+  .field:focus { border-color: var(--color-brand); background: #fff; box-shadow: 0 0 0 3px rgb(192 42 34 / 0.14); outline: none; }
   /* soft tinted square behind an icon */
-  .chip { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; flex-shrink: 0; }
+  .chip { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 1rem; flex-shrink: 0; }
+  /* chessboard floor running away into the distance */
+  .checker {
+    position: absolute; left: -50%; right: -50%; bottom: 0; height: 30%; pointer-events: none; opacity: 0.35;
+    background: repeating-conic-gradient(rgb(255 255 255 / 0.85) 0 25%, transparent 0 50%) 0 0 / 96px 96px;
+    transform: perspective(420px) rotateX(58deg); transform-origin: bottom;
+    mask-image: linear-gradient(transparent, #000 70%);
+  }
+  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 }

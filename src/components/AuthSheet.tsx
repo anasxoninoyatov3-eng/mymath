@@ -3,14 +3,33 @@ import { useGoogleLogin } from '@react-oauth/google';
 import { Loader2, Send } from 'lucide-react';
 import { useUserStore } from '@/userStore';
 
+// flat symbol tiles scattered around the form: [symbol, left %, top %, turn, colour]
+const TILES: [string, number, number, number, string][] = [
+  ['π', 9, 14, -14, 'bg-brand text-white'],
+  ['√', 82, 12, 12, 'bg-gold text-fg'],
+  ['x', 15, 62, 18, 'bg-mint text-white'],
+  ['∫', 86, 56, -10, 'bg-fg text-white'],
+  ['=', 22, 34, 8, 'bg-white text-fg'],
+  ['7', 76, 78, -18, 'bg-brand text-white'],
+];
+
 /** Shared frame for the sign-in and sign-up screens. */
 export function AuthSheet({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-sm px-4 py-12">
-      <div className="card space-y-4 p-8">
-        <div className="text-center">
-          <p className="label">Hisob</p>
-          <h1 className="mt-2 text-2xl font-extrabold">{title}</h1>
+    <div className="relative flex min-h-[calc(100vh-4.5rem)] lg:min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <span className="absolute inset-x-0 top-[12%] text-center font-display text-[24vw] font-bold leading-none tracking-[-0.04em] text-brand opacity-[0.12]">MATH</span>
+        <div className="checker" />
+        {TILES.map(([symbol, x, y, turn, colour]) => (
+          <span key={symbol} className={`absolute hidden h-14 w-14 items-center justify-center rounded-2xl font-display text-2xl font-bold shadow-float md:flex ${colour}`} style={{ left: `${x}%`, top: `${y}%`, rotate: `${turn}deg` }}>
+            {symbol}
+          </span>
+        ))}
+      </div>
+      <div className="card relative w-full max-w-md space-y-4 p-8">
+        <div>
+          <h1 className="text-2xl font-bold">{title}</h1>
+          <p className="mt-1 text-sm text-muted">Milliy sertifikatga tayyorgarlik</p>
         </div>
         {children}
       </div>
