@@ -70,7 +70,8 @@ async function speech(text: string): Promise<{ audio: Buffer; type: string }> {
   if (GEMINI_KEYS.length) {
     try {
       const part = await gemini(TTS_MODELS, {
-        contents: [{ parts: [{ text: `O'zbek tilida, iliq va xotirjam ustoz ohangida o'qing: ${text}` }] }],
+        // only the text: a style instruction placed here gets read aloud
+        contents: [{ parts: [{ text }] }],
         generationConfig: {
           responseModalities: ['AUDIO'],
           speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: GEMINI_VOICE } } },
